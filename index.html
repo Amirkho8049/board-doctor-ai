@@ -2,35 +2,40 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#07111f">
 <title>Board Doctor AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#e8f1ff;font-family:Tahoma,Arial,sans-serif}
-header{padding:22px 18px;background:#0d1b2e;border-bottom:1px solid #20344e}
+body{margin:0;background:#07111f;color:#e8f1ff;font-family:Tahoma,Arial}
+header{padding:20px;background:#0d1b2e;border-bottom:1px solid #20344e}
 .logo{font-size:23px;font-weight:bold;color:#55d6ff}
 .sub{font-size:12px;color:#91a7c3;margin-top:8px}
-main{max-width:900px;margin:auto;padding:16px}
-.welcome{padding:20px;border-radius:16px;background:linear-gradient(135deg,#12314a,#14223b);margin-bottom:18px}
-h2{font-size:18px;margin:0 0 10px}
+main{max-width:900px;margin:auto;padding:15px}
+.welcome{padding:20px;border-radius:16px;background:linear-gradient(135deg,#12314a,#14223b);margin-bottom:16px}
+h2{font-size:17px;margin:0 0 14px}
 p{font-size:13px;line-height:2;color:#a9bdd5}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:#101f33;border:1px solid #263d58;border-radius:14px;padding:17px;min-height:110px}
-.card .icon{font-size:25px;margin-bottom:12px}
-.card strong{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card,.section{background:#101f33;border:1px solid #263d58;border-radius:14px;padding:16px}
+.card{min-height:110px;cursor:pointer}
+.card .icon{font-size:25px;margin-bottom:10px}
+.card strong{font-size:13px}
 .card small{display:block;color:#91a7c3;font-size:11px;margin-top:8px;line-height:1.8}
-.section{background:#101f33;border:1px solid #263d58;border-radius:14px;padding:17px;margin-top:16px}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;background:#081626;color:white;border:1px solid #304963;border-radius:9px;font-family:inherit}
-label{font-size:12px;color:#b8cce2}
-button{border:0;border-radius:9px;padding:13px 18px;background:#12a9d1;color:#00121c;font-weight:bold;font-family:inherit;cursor:pointer}
-button.secondary{background:#233b56;color:#e8f1ff}
-.upload{border:1px dashed #3c678a;border-radius:12px;padding:18px;text-align:center;margin:10px 0}
-.upload input{border:0}
+.section{margin-top:16px}
 nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
-nav button{white-space:nowrap;flex-shrink:0}
-#result{color:#69e0a4;font-size:13px;line-height:2}
+button{border:0;border-radius:9px;padding:12px 15px;background:#12a9d1;color:#00121c;font-weight:bold;font-family:inherit;cursor:pointer}
+button.secondary{background:#233b56;color:#e8f1ff}
+input,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#081626;color:white;border:1px solid #304963;border-radius:9px;font-family:inherit}
+label{font-size:12px;color:#b8cce2}
+.upload{border:1px dashed #3c678a;border-radius:12px;padding:12px;margin:8px 0 15px}
+.upload input{border:0;margin:5px 0}
+.preview{width:100%;max-height:230px;object-fit:contain;display:none;margin-top:8px;border-radius:8px}
+.case{background:#0b192a;border:1px solid #304963;padding:13px;border-radius:12px;margin:12px 0}
+.case img{width:48%;max-height:150px;object-fit:contain;background:#06101b;border-radius:8px;margin:5px 1%}
+.status{font-size:12px;color:#69e0a4;line-height:2}
+.danger{background:#713b43;color:white;margin-top:8px}
 footer{text-align:center;color:#71869f;font-size:11px;padding:25px}
+[hidden]{display:none!important}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -39,59 +44,77 @@ footer{text-align:center;color:#71869f;font-size:11px;padding:25px}
 <div class="logo">⚕ Board Doctor AI</div>
 <div class="sub">دستیار هوشمند عیب‌یابی و تعمیر بردهای الکترونیکی</div>
 </header>
+
 <main>
 <div class="welcome">
 <h2>مرکز هوشمند تعمیرات برد</h2>
-<p>پرونده تعمیر جدید بساز، تصاویر برد را ثبت کن و فرایند عیب‌یابی را مرحله‌به‌مرحله پیش ببر.</p>
+<p>پرونده تعمیر ایجاد کن، تصاویر برد را ذخیره کن و تست‌های عیب‌یابی را ثبت کن.</p>
 <button onclick="showSection('newcase')">＋ شروع تعمیر جدید</button>
 </div>
 
 <nav>
 <button onclick="showSection('newcase')">پرونده جدید</button>
 <button class="secondary" onclick="showSection('archive')">آرشیو تعمیرات</button>
-<button class="secondary" onclick="showSection('tools')">ابزارها</button>
+<button class="secondary" onclick="showSection('tools')">ذره‌بین</button>
 </nav>
 
 <div class="grid">
-<div class="card" onclick="showSection('newcase')"><div class="icon">🔬</div><strong>تحلیل برد</strong><small>ثبت تصاویر و مشخصات برد</small></div>
-<div class="card" onclick="showSection('diagnosis')"><div class="icon">🧠</div><strong>عیب‌یابی هوشمند</strong><small>بررسی فرضیه‌ها و تست‌ها</small></div>
+<div class="card" onclick="showSection('newcase')"><div class="icon">🔬</div><strong>ثبت و تحلیل برد</strong><small>ثبت تصاویر و مشخصات برد</small></div>
+<div class="card" onclick="showSection('diagnosis')"><div class="icon">🧠</div><strong>عیب‌یابی مرحله‌ای</strong><small>ثبت تست‌ها و اندازه‌گیری‌ها</small></div>
 <div class="card" onclick="showSection('schematic')"><div class="icon">⚡</div><strong>شماتیک و مسیرها</strong><small>نقشه مدار و اتصالات</small></div>
-<div class="card" onclick="showSection('tools')"><div class="icon">🔎</div><strong>ذره‌بین الکترونیک</strong><small>بزرگ‌نمایی و بررسی تصاویر</small></div>
-<div class="card" onclick="showSection('archive')"><div class="icon">🗂️</div><strong>حافظه تعمیرات</strong><small>سوابق و پرونده‌های قبلی</small></div>
-<div class="card" onclick="showSection('report')"><div class="icon">📄</div><strong>گزارش تعمیر</strong><small>آماده‌سازی گزارش پرونده</small></div>
+<div class="card" onclick="showSection('tools')"><div class="icon">🔎</div><strong>ذره‌بین الکترونیک</strong><small>بزرگ‌نمایی تصاویر</small></div>
+<div class="card" onclick="showSection('archive')"><div class="icon">🗂️</div><strong>حافظه تعمیرات</strong><small>پرونده‌های ذخیره‌شده</small></div>
+<div class="card" onclick="showSection('backup')"><div class="icon">💾</div><strong>پشتیبان‌گیری</strong><small>خروجی و بازیابی اطلاعات</small></div>
 </div>
 
 <section id="newcase" class="section">
 <h2>＋ پرونده تعمیر جدید</h2>
-<label>نام دستگاه</label><input id="device" placeholder="مثلاً آیفون تصویری تابا">
-<label>مدل دستگاه یا برد</label><input id="model" placeholder="مدل یا شماره برد">
-<label>شرح علائم خرابی</label><textarea id="symptoms" rows="3" placeholder="علائم و اتفاقات قبل از خرابی..."></textarea>
-<label>تصویر روی برد</label><div class="upload"><input type="file" id="front" accept="image/*" capture="environment"></div>
-<label>تصویر پشت برد</label><div class="upload"><input type="file" id="back" accept="image/*" capture="environment"></div>
-<button onclick="saveCase()">ذخیره پرونده</button>
-<div id="result"></div>
-</section>
+<label>نام دستگاه</label>
+<input id="device" placeholder="مثلاً آیفون تصویری تابا">
+<label>مدل دستگاه یا برد</label>
+<input id="model" placeholder="مدل یا شماره برد">
+<label>شرح علائم خرابی</label>
+<textarea id="symptoms" rows="3" placeholder="علائم و اتفاقات قبل از خرابی..."></textarea>
 
-<section id="diagnosis" class="section" hidden>
-<h2>🧠 عیب‌یابی مرحله‌ای</h2>
-<p>نتایج اندازه‌گیری‌ها و تست‌ها را در این قسمت ثبت خواهیم کرد.</p>
-<label>شرح تست انجام‌شده</label><textarea id="test" rows="3" placeholder="مثلاً ولتاژ خروجی خازن اصلی..."></textarea>
-<label>مقدار اندازه‌گیری‌شده</label><input id="measurement" placeholder="مثلاً 310V">
-<button onclick="saveTest()">ثبت نتیجه تست</button>
-<div id="testresult"></div>
+<label>تصویر روی برد</label>
+<div class="upload">
+<input type="file" id="front" accept="image/*" capture="environment">
+<img id="frontPreview" class="preview">
+</div>
+
+<label>تصویر پشت برد</label>
+<div class="upload">
+<input type="file" id="back" accept="image/*" capture="environment">
+<img id="backPreview" class="preview">
+</div>
+
+<button id="saveButton" onclick="saveCase()">ذخیره پرونده و تصاویر</button>
+<div id="result" class="status"></div>
 </section>
 
 <section id="archive" class="section" hidden>
 <h2>🗂️ آرشیو تعمیرات</h2>
-<div id="cases"></div>
+<div id="cases">در حال بارگذاری...</div>
+</section>
+
+<section id="diagnosis" class="section" hidden>
+<h2>🧠 ثبت نتیجه عیب‌یابی</h2>
+<label>شرح تست انجام‌شده</label>
+<textarea id="test" rows="3" placeholder="مثلاً اندازه‌گیری ولتاژ خروجی..."></textarea>
+<label>مقدار اندازه‌گیری‌شده</label>
+<input id="measurement" placeholder="مثلاً 12V">
+<label>توضیحات تکمیلی</label>
+<textarea id="testnote" rows="2" placeholder="نتیجه یا توضیحات..."></textarea>
+<button onclick="saveTest()">ذخیره نتیجه تست</button>
+<div id="testresult" class="status"></div>
 </section>
 
 <section id="tools" class="section" hidden>
 <h2>🔎 ذره‌بین الکترونیک</h2>
-<p>یک تصویر ذخیره‌شده را انتخاب کن و روی آن بزرگ‌نمایی انجام بده.</p>
-<input type="file" accept="image/*" id="magnifyFile">
+<p>تصویر برد را انتخاب کن و با بزرگ‌نمایی جزئیات را بررسی کن.</p>
+<input type="file" id="magnifyFile" accept="image/*" capture="environment">
 <label>میزان بزرگ‌نمایی</label>
-<input type="range" min="1" max="5" value="1" id="zoom">
+<input type="range" min="1" max="6" value="1" id="zoom">
 <div style="overflow:auto;background:#06101b;text-align:center;padding:10px">
 <img id="preview" style="max-width:100%;transform-origin:center;display:none">
 </div>
@@ -99,57 +122,208 @@ footer{text-align:center;color:#71869f;font-size:11px;padding:25px}
 
 <section id="schematic" class="section" hidden>
 <h2>⚡ شماتیک و نقشه مسیرها</h2>
-<p>در این بخش، نقشه شماتیک مهندسی و نقشه تصویری مسیرهای برد به‌صورت تعاملی اضافه خواهد شد. استخراج اتصالات قطعی از عکس به‌تنهایی همیشه ممکن نیست و نیاز به تأیید با تست پیوستگی دارد.</p>
+<p>در مراحل بعد، ابزار استخراج شماتیک مهندسی و نقشه مسیرهای تصویری اضافه می‌شود. اتصال‌های پنهان و لایه‌های داخلی برد باید با تست پیوستگی و شواهد دیگر تأیید شوند.</p>
 </section>
 
-<section id="report" class="section" hidden>
-<h2>📄 گزارش تعمیر</h2>
-<p>اطلاعات پرونده و نتایج ثبت‌شده در مراحل بعد به گزارش قابل چاپ و PDF تبدیل خواهند شد.</p>
-<button onclick="window.print()">چاپ صفحه</button>
+<section id="backup" class="section" hidden>
+<h2>💾 پشتیبان‌گیری اطلاعات</h2>
+<p>برای جلوگیری از ازدست‌رفتن اطلاعات، در مرحله بعد خروجی کامل پرونده‌ها و تصاویر را اضافه می‌کنیم.</p>
+<p>اطلاعات فعلی در حافظه مرورگر همین گوشی نگهداری می‌شوند. پاک کردن داده‌های مرورگر می‌تواند آن‌ها را حذف کند.</p>
 </section>
 </main>
-<footer>Board Doctor AI · نسخه اولیه</footer>
+
+<footer>Board Doctor AI · نسخه دوم</footer>
 
 <script>
+const DB_NAME='BoardDoctorDB';
+const DB_VERSION=1;
+let db;
+let activeCase=null;
+
+function openDB(){
+return new Promise((resolve,reject)=>{
+const request=indexedDB.open(DB_NAME,DB_VERSION);
+request.onupgradeneeded=()=>{
+const database=request.result;
+if(!database.objectStoreNames.contains('cases')){
+database.createObjectStore('cases',{keyPath:'id'});
+}
+};
+request.onsuccess=()=>{db=request.result;resolve(db)};
+request.onerror=()=>reject(request.error);
+});
+}
+
+function transaction(mode,action){
+return new Promise((resolve,reject)=>{
+const tx=db.transaction('cases',mode);
+const store=tx.objectStore('cases');
+let request=action(store);
+request.onsuccess=()=>resolve(request.result);
+request.onerror=()=>reject(request.error);
+tx.onabort=()=>reject(tx.error);
+});
+}
+
+function getAllCases(){return transaction('readonly',s=>s.getAll())}
+function putCase(item){return transaction('readwrite',s=>s.put(item))}
+function getCase(id){return transaction('readonly',s=>s.get(id))}
+function deleteCase(id){return transaction('readwrite',s=>s.delete(id))}
+
 function showSection(id){
 document.querySelectorAll('main section').forEach(s=>s.hidden=true);
 document.getElementById(id).hidden=false;
 document.getElementById(id).scrollIntoView({behavior:'smooth'});
 if(id==='archive')renderCases();
 }
-function getCases(){return JSON.parse(localStorage.getItem('boardCases')||'[]')}
-function saveCase(){
-let d=document.getElementById('device').value;
-let m=document.getElementById('model').value;
-let s=document.getElementById('symptoms').value;
-if(!d||!s){alert('نام دستگاه و شرح خرابی را وارد کن');return}
-let cases=getCases();
-cases.unshift({id:Date.now(),device:d,model:m,symptoms:s,date:new Date().toLocaleDateString('fa-IR'),tests:[]});
-localStorage.setItem('boardCases',JSON.stringify(cases));
-document.getElementById('result').innerText='پرونده در حافظه همین مرورگر ذخیره شد.';
+
+function previewFile(input,img){
+input.addEventListener('change',()=>{
+const file=input.files[0];
+if(!file)return;
+img.src=URL.createObjectURL(file);
+img.style.display='block';
+});
 }
-function renderCases(){
-let c=getCases();
-document.getElementById('cases').innerHTML=c.length?c.map(x=>`<div class="card" style="margin-bottom:10px"><strong>${safe(x.device)}</strong><small>${safe(x.model||'بدون مدل')} · ${safe(x.date)}</small><p>${safe(x.symptoms)}</p></div>`).join(''):'هنوز پرونده‌ای ثبت نشده است.';
+previewFile(document.getElementById('front'),document.getElementById('frontPreview'));
+previewFile(document.getElementById('back'),document.getElementById('backPreview'));
+
+async function saveCase(){
+const device=document.getElementById('device').value.trim();
+const model=document.getElementById('model').value.trim();
+const symptoms=document.getElementById('symptoms').value.trim();
+const front=document.getElementById('front').files[0]||null;
+const back=document.getElementById('back').files[0]||null;
+
+if(!device||!symptoms){
+alert('نام دستگاه و شرح خرابی را وارد کن.');
+return;
 }
-function safe(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function saveTest(){
-let t=document.getElementById('test').value;
-let v=document.getElementById('measurement').value;
-let c=getCases();
-if(!c.length){alert('ابتدا یک پرونده تعمیر بساز');return}
-c[0].tests.push({test:t,value:v,date:new Date().toLocaleString('fa-IR')});
-localStorage.setItem('boardCases',JSON.stringify(c));
-document.getElementById('testresult').innerText='نتیجه تست به آخرین پرونده اضافه شد.';
-}
-document.getElementById('magnifyFile').onchange=e=>{
-let f=e.target.files[0];if(!f)return;
-let img=document.getElementById('preview');
-img.src=URL.createObjectURL(f);img.style.display='block';
+const button=document.getElementById('saveButton');
+button.disabled=true;
+button.innerText='در حال ذخیره...';
+
+try{
+const item={
+id:Date.now(),
+device,model,symptoms,
+date:new Date().toLocaleString('fa-IR'),
+front,back,tests:[]
 };
-document.getElementById('zoom').oninput=e=>{
-document.getElementById('preview').style.transform=`scale(${e.target.value})`;
+await putCase(item);
+document.getElementById('result').innerText='پرونده و تصاویر با موفقیت در حافظه گوشی ذخیره شدند.';
+document.getElementById('device').value='';
+document.getElementById('model').value='';
+document.getElementById('symptoms').value='';
+document.getElementById('front').value='';
+document.getElementById('back').value='';
+document.getElementById('frontPreview').style.display='none';
+document.getElementById('backPreview').style.display='none';
+}catch(e){
+alert('ذخیره انجام نشد: '+e.message);
+}finally{
+button.disabled=false;
+button.innerText='ذخیره پرونده و تصاویر';
+}
+}
+
+async function renderCases(){
+const root=document.getElementById('cases');
+root.innerHTML='در حال بارگذاری...';
+try{
+const items=await getAllCases();
+if(!items.length){
+root.innerHTML='هنوز پرونده‌ای ثبت نشده است.';
+return;
+}
+root.innerHTML='';
+items.sort((a,b)=>b.id-a.id);
+items.forEach(item=>{
+const card=document.createElement('div');
+card.className='case';
+const title=document.createElement('strong');
+title.textContent=item.device;
+card.appendChild(title);
+const info=document.createElement('p');
+info.textContent=(item.model||'بدون مدل')+' · '+item.date;
+card.appendChild(info);
+const desc=document.createElement('p');
+desc.textContent=item.symptoms;
+card.appendChild(desc);
+
+[item.front,item.back].forEach((file,index)=>{
+if(!file)return;
+const img=document.createElement('img');
+img.src=URL.createObjectURL(file);
+img.alt=index===0?'روی برد':'پشت برد';
+card.appendChild(img);
+});
+
+const tests=document.createElement('div');
+tests.className='status';
+tests.textContent='تعداد تست‌های ثبت‌شده: '+(item.tests||[]).length;
+card.appendChild(tests);
+
+const testBtn=document.createElement('button');
+testBtn.className='secondary';
+testBtn.textContent='انتخاب برای ثبت تست';
+testBtn.onclick=()=>{
+activeCase=item.id;
+showSection('diagnosis');
 };
+card.appendChild(testBtn);
+
+const del=document.createElement('button');
+del.className='danger';
+del.textContent='حذف پرونده';
+del.onclick=async()=>{
+if(!confirm('این پرونده و تصاویر آن حذف شوند؟'))return;
+await deleteCase(item.id);
+renderCases();
+};
+card.appendChild(del);
+root.appendChild(card);
+});
+}catch(e){root.textContent='خطا در خواندن آرشیو: '+e.message}
+}
+
+async function saveTest(){
+if(!activeCase){
+alert('ابتدا از آرشیو یک پرونده را انتخاب کن.');
+showSection('archive');
+return;
+}
+const test=document.getElementById('test').value.trim();
+const value=document.getElementById('measurement').value.trim();
+const note=document.getElementById('testnote').value.trim();
+if(!test){alert('شرح تست را وارد کن.');return}
+const item=await getCase(activeCase);
+if(!item){alert('پرونده پیدا نشد.');return}
+item.tests=item.tests||[];
+item.tests.push({test,value,note,date:new Date().toLocaleString('fa-IR')});
+await putCase(item);
+document.getElementById('test').value='';
+document.getElementById('measurement').value='';
+document.getElementById('testnote').value='';
+document.getElementById('testresult').innerText='نتیجه تست در پرونده انتخاب‌شده ذخیره شد.';
+}
+
+document.getElementById('magnifyFile').addEventListener('change',e=>{
+const file=e.target.files[0];
+if(!file)return;
+const img=document.getElementById('preview');
+img.src=URL.createObjectURL(file);
+img.style.display='block';
+});
+document.getElementById('zoom').addEventListener('input',e=>{
+document.getElementById('preview').style.transform='scale('+e.target.value+')';
+});
+
+openDB().then(()=>{
+console.log('Board Doctor database ready');
+}).catch(e=>{
+alert('خطا در راه‌اندازی حافظه محلی: '+e.message);
+});
 </script>
 </body>
 </html>
