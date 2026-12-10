@@ -5,28 +5,54 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#071321">
 <title>Board Doctor AI</title>
+
 <style>
-:root{--bg:#071321;--panel:#101f30;--panel2:#14283c;--line:#263c52;--txt:#e8f1fa;--muted:#91a7bc;--cyan:#23d5e5;--green:#32d69a;--orange:#ffb454;--red:#ff6677}
+:root{
+ --bg:#071321;--panel:#101f30;--panel2:#14283c;
+ --line:#263c52;--txt:#e8f1fa;--muted:#91a7bc;
+ --cyan:#23d5e5;--green:#32d69a;--orange:#ffb454;--red:#ff6677
+}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(150deg,#071321,#0b1929 65%,#10283a);color:var(--txt);font-family:Tahoma,Arial,sans-serif;font-size:14px}
-header{padding:20px 16px 15px;background:#091827;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+body{
+ margin:0;background:linear-gradient(150deg,#071321,#0b1929 65%,#10283a);
+ color:var(--txt);font-family:Tahoma,Arial,sans-serif;font-size:14px
+}
+header{
+ padding:20px 16px 15px;background:#091827;
+ border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5
+}
 .brand{font-size:21px;font-weight:bold;color:var(--cyan)}
 .sub{color:var(--muted);font-size:11px;margin-top:6px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px 10px;background:#0b1a2a;position:sticky;top:73px;z-index:4}
-nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--txt);padding:10px 13px;border-radius:10px}
+nav{
+ display:flex;gap:7px;overflow-x:auto;padding:12px 10px;
+ background:#0b1a2a;position:sticky;top:73px;z-index:4
+}
+nav button{
+ white-space:nowrap;border:1px solid var(--line);
+ background:var(--panel);color:var(--txt);padding:10px 13px;border-radius:10px
+}
 nav button.active{background:#12384a;border-color:var(--cyan);color:var(--cyan)}
 main{padding:14px;max-width:850px;margin:auto}
 section.page{display:none}
 section.page.active{display:block}
-.card{background:linear-gradient(145deg,#112338,#0e1c2c);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px}
+.card{
+ background:linear-gradient(145deg,#112338,#0e1c2c);
+ border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px
+}
 h2{font-size:17px;margin:0 0 14px;color:var(--cyan)}
 h3{font-size:14px;margin:12px 0 8px}
 p,.hint{color:var(--muted);line-height:1.9}
 label{display:block;color:#b8cadd;margin:11px 0 6px}
-input,textarea,select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#091827;color:var(--txt);font:inherit}
+input,textarea,select{
+ width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);
+ background:#091827;color:var(--txt);font:inherit
+}
 textarea{min-height:85px;resize:vertical}
 input[type=file]{padding:9px}
-button,.btn{border:0;border-radius:9px;padding:11px 14px;background:#16445a;color:white;font:inherit;cursor:pointer}
+button{
+ border:0;border-radius:9px;padding:11px 14px;
+ background:#16445a;color:white;font:inherit;cursor:pointer
+}
 button.primary{background:linear-gradient(90deg,#087d91,#12a8ae);font-weight:bold}
 button.secondary{background:#20364b}
 button.danger{background:#702c3a}
@@ -36,21 +62,48 @@ button:disabled{opacity:.5}
 .stat{background:#0b1b2b;border:1px solid var(--line);border-radius:11px;padding:13px}
 .stat b{display:block;font-size:21px;color:var(--cyan);margin-bottom:5px}
 .small{font-size:11px;color:var(--muted)}
-.caseItem{padding:12px;background:#0b1b2b;border:1px solid var(--line);border-radius:11px;margin:8px 0}
+.caseItem{
+ padding:12px;background:#0b1b2b;border:1px solid var(--line);
+ border-radius:11px;margin:8px 0
+}
 .caseItem strong{display:block;margin-bottom:6px}
-.tag{display:inline-block;background:#18384a;color:var(--cyan);padding:4px 8px;border-radius:20px;font-size:11px;margin:3px}
-img.preview{width:100%;max-height:300px;object-fit:contain;background:#050b12;border-radius:9px;margin-top:8px}
-.notice{border-right:3px solid var(--orange);background:#342a1b;padding:10px;border-radius:8px;color:#ffe0b0;line-height:1.8;margin:10px 0}
-.good{border-right:3px solid var(--green);background:#102e2a;padding:10px;border-radius:8px;color:#b5f6db;line-height:1.8}
-.result{background:#0a1928;border:1px solid var(--line);padding:12px;border-radius:10px;margin-top:10px;line-height:1.9}
+.tag{
+ display:inline-block;background:#18384a;color:var(--cyan);
+ padding:4px 8px;border-radius:20px;font-size:11px;margin:3px
+}
+img.preview{
+ width:100%;max-height:300px;object-fit:contain;
+ background:#050b12;border-radius:9px;margin-top:8px
+}
+.notice{
+ border-right:3px solid var(--orange);background:#342a1b;
+ padding:10px;border-radius:8px;color:#ffe0b0;line-height:1.8;margin:10px 0
+}
+.good{
+ border-right:3px solid var(--green);background:#102e2a;
+ padding:10px;border-radius:8px;color:#b5f6db;line-height:1.8
+}
+.result{
+ background:#0a1928;border:1px solid var(--line);
+ padding:12px;border-radius:10px;margin-top:10px;line-height:1.9
+}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-#zoomCanvas{width:100%;background:#050b12;border-radius:10px;touch-action:pan-y}
+#zoomCanvas{width:100%;background:#050b12;border-radius:10px;touch-action:none}
 .hidden{display:none!important}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.photo-box{background:#091827;border:1px solid var(--line);padding:7px;border-radius:9px}
+.photo-box img{width:100%;height:150px;object-fit:contain;background:#050b12;border-radius:7px}
 footer{text-align:center;color:#71869b;padding:25px;font-size:11px}
-@media(max-width:480px){.grid{grid-template-columns:1fr}header{padding:15px}nav{top:68px}}
+@media(max-width:480px){
+ .grid{grid-template-columns:1fr}
+ header{padding:15px}
+ nav{top:68px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="brand">⚡ BOARD DOCTOR AI</div>
  <div class="sub">دستیار تخصصی عیب‌یابی، تحلیل و مستندسازی بردهای الکترونیکی</div>
@@ -67,6 +120,8 @@ footer{text-align:center;color:#71869b;padding:25px;font-size:11px}
 </nav>
 
 <main>
+
+<!-- داشبورد -->
 <section id="home" class="page active">
  <div class="card">
   <h2>داشبورد تعمیرات</h2>
@@ -80,38 +135,68 @@ footer{text-align:center;color:#71869b;padding:25px;font-size:11px}
    <button class="secondary" onclick="showPage('archive')">مشاهده آرشیو</button>
   </div>
  </div>
+
  <div class="card">
   <h2>وضعیت قابلیت‌ها</h2>
-  <div class="good">ثبت پرونده، ذخیره تصاویر، ثبت اندازه‌گیری و راهنمای تست مرحله‌ای در این نسخه فعال است.</div>
-  <div class="notice">تحلیل خودکار تصویر با مدل هوش مصنوعی، استخراج شماتیک واقعی و جست‌وجوی خودکار دیتابیس‌ها پس از راه‌اندازی سرویس پشتیبان فعال می‌شوند.</div>
+  <div class="good">ثبت پرونده، ذخیره تصاویر، ثبت اندازه‌گیری و راهنمای تست مرحله‌ای فعال است.</div>
+  <div class="notice">تحلیل خودکار تصویر با مدل هوش مصنوعی، استخراج شماتیک واقعی و جست‌وجوی خودکار منابع فنی پس از اتصال سرویس پشتیبان فعال می‌شوند.</div>
  </div>
 </section>
 
+<!-- پرونده جدید -->
 <section id="newcase" class="page">
  <div class="card">
   <h2>ایجاد پرونده تعمیر</h2>
-  <label>نام دستگاه</label><input id="device" placeholder="مثلاً منبع تغذیه، تلویزیون، آیفون تصویری">
-  <label>مدل دستگاه</label><input id="model" placeholder="مدل دستگاه">
-  <label>مدل یا کد برد</label><input id="board" placeholder="شماره برد یا کد PCB">
+
+  <label>نام دستگاه</label>
+  <input id="device" placeholder="مثلاً شارژر بی‌سیم">
+
+  <label>مدل دستگاه</label>
+  <input id="model" placeholder="مدل دستگاه">
+
+  <label>مدل یا کد برد</label>
+  <input id="board" placeholder="شماره برد یا کد PCB">
+
   <label>نوع مدار</label>
   <select id="boardType">
    <option value="نامشخص">انتخاب نوع مدار</option>
-   <option>منبع تغذیه سوئیچینگ</option><option>مدار شارژ</option><option>مدار صوتی</option>
-   <option>مدار کنترل</option><option>مدار قدرت</option><option>مادربرد</option><option>سایر</option>
+   <option>منبع تغذیه سوئیچینگ</option>
+   <option>مدار شارژ</option>
+   <option>مدار صوتی</option>
+   <option>مدار کنترل</option>
+   <option>مدار قدرت</option>
+   <option>مادربرد</option>
+   <option>سایر</option>
   </select>
-  <label>شرح علائم خرابی</label><textarea id="symptoms" placeholder="دستگاه روشن نمی‌شود، فیوز می‌سوزد، خروجی ولتاژ ندارد و..."></textarea>
-  <label>تصویر روی برد</label><input type="file" id="frontFile" accept="image/*" capture="environment">
-  <label>تصویر پشت برد</label><input type="file" id="backFile" accept="image/*" capture="environment">
+
+  <label>شرح علائم خرابی</label>
+  <textarea id="symptoms" placeholder="شرح کامل خرابی دستگاه"></textarea>
+
+  <label>تصویر روی برد</label>
+  <input type="file" id="frontFile" accept="image/*" capture="environment">
+
+  <label>تصویر پشت برد</label>
+  <input type="file" id="backFile" accept="image/*" capture="environment">
+
   <div id="newPreviews" class="grid"></div>
-  <div class="actions"><button class="primary" onclick="createCase()">ذخیره پرونده</button></div>
+
+  <div class="actions">
+   <button class="primary" onclick="createCase()">ذخیره پرونده</button>
+  </div>
  </div>
 </section>
 
+<!-- عیب‌یابی -->
 <section id="diagnosis" class="page">
+
  <div class="card">
   <h2>عیب‌یابی مرحله‌ای</h2>
-  <label>انتخاب پرونده فعال</label><select id="diagCase" onchange="selectDiagnosisCase()"></select>
+
+  <label>انتخاب پرونده فعال</label>
+  <select id="diagCase" onchange="selectDiagnosisCase()"></select>
+
   <div id="diagInfo" class="result">ابتدا یک پرونده انتخاب کن.</div>
+
   <label>نوع وضعیت یا علامت اصلی</label>
   <select id="faultType">
    <option value="noPower">دستگاه روشن نمی‌شود</option>
@@ -122,69 +207,149 @@ footer{text-align:center;color:#71869b;padding:25px;font-size:11px}
    <option value="intermittent">خرابی متناوب</option>
    <option value="other">سایر موارد</option>
   </select>
-  <div class="actions"><button class="primary" onclick="startDiagnosis()">شروع راهنمای عیب‌یابی</button></div>
+
+  <div class="actions">
+   <button class="primary" onclick="startDiagnosis()">شروع راهنمای عیب‌یابی</button>
+  </div>
+
   <div id="testGuide"></div>
  </div>
+
  <div class="card">
   <h2>ثبت نتیجه اندازه‌گیری</h2>
-  <label>نتیجه تست / مقدار اندازه‌گیری‌شده</label><input id="measurement" placeholder="مثلاً 12.4V یا 0.35Ω">
+
+  <label>نتیجه تست / مقدار اندازه‌گیری‌شده</label>
+  <input id="measurement" placeholder="مثلاً 12.4 یا اتصال کوتاه">
+
   <label>واحد اندازه‌گیری</label>
-  <select id="unit"><option>ولت DC</option><option>ولت AC</option><option>اهم</option><option>کیلو اهم</option><option>مگا اهم</option><option>ولت دیود</option><option>آمپر</option><option>درصد</option><option>مشاهده ظاهری</option><option>سایر</option></select>
-  <label>توضیحات و مشاهدات</label><textarea id="testNote" placeholder="نتیجه دقیق، شرایط اندازه‌گیری و نکات مشاهده‌شده"></textarea>
-  <div class="actions"><button class="primary" onclick="saveMeasurement()">ذخیره نتیجه تست</button><button class="secondary" onclick="nextTest()">نمایش مرحله بعد</button></div>
+  <select id="unit">
+   <option>ولت DC</option>
+   <option>ولت AC</option>
+   <option>اهم</option>
+   <option>کیلو اهم</option>
+   <option>مگا اهم</option>
+   <option>ولت دیود</option>
+   <option>آمپر</option>
+   <option>درصد</option>
+   <option>مشاهده ظاهری</option>
+   <option>سایر</option>
+  </select>
+
+  <label>توضیحات و مشاهدات</label>
+  <textarea id="testNote" placeholder="نتیجه دقیق، شرایط اندازه‌گیری و نکات مشاهده‌شده"></textarea>
+
+  <hr>
+
+  <h3>پیوست عکس از محل تست</h3>
+  <p>می‌توانی از قطعه مشکوک عکس بگیری یا چند عکس را از گالری انتخاب کنی.</p>
+
+  <label>📷 عکس‌برداری مستقیم با دوربین گوشی</label>
+  <input type="file" id="testCamera" accept="image/*" capture="environment">
+
+  <label>🖼 انتخاب عکس از گالری</label>
+  <input type="file" id="testGallery" accept="image/*" multiple>
+
+  <div id="testPhotoPreview" class="photo-grid"></div>
+
+  <div class="actions">
+   <button class="primary" onclick="saveMeasurement()">ذخیره نتیجه تست و عکس‌ها</button>
+   <button class="secondary" onclick="nextTest()">نمایش مرحله بعد</button>
+  </div>
+
   <div id="testHistory"></div>
  </div>
+
 </section>
 
+<!-- تصاویر -->
 <section id="image" class="page">
  <div class="card">
-  <h2>بررسی تصاویر برد</h2>
-  <label>انتخاب پرونده</label><select id="imageCase" onchange="loadCaseImages()"></select>
-  <label>انتخاب تصویر</label><select id="imageChoice" onchange="drawImage()"><option value="front">روی برد</option><option value="back">پشت برد</option></select>
+  <h2>بررسی تصاویر برد و ذره‌بین</h2>
+
+  <label>انتخاب پرونده</label>
+  <select id="imageCase" onchange="loadCaseImages()"></select>
+
+  <label>انتخاب تصویر</label>
+  <select id="imageChoice" onchange="drawImage()">
+   <option value="front">روی برد</option>
+   <option value="back">پشت برد</option>
+  </select>
+
   <canvas id="zoomCanvas" width="1000" height="700"></canvas>
+
   <div class="actions">
    <button onclick="zoom(1.25)">＋ بزرگ‌نمایی</button>
    <button onclick="zoom(.8)">－ کوچک‌نمایی</button>
    <button class="secondary" onclick="rotateImage()">چرخش ۹۰ درجه</button>
    <button class="secondary" onclick="resetZoom()">بازنشانی</button>
   </div>
-  <div class="small">برای حرکت روی تصویر، انگشت خود را روی آن بکش. بزرگ‌نمایی از تصویر ذخیره‌شده انجام می‌شود.</div>
+
+  <div class="small">برای حرکت روی تصویر، انگشت خود را روی آن بکش.</div>
  </div>
+
  <div class="card">
   <h2>چک‌لیست بررسی ظاهری</h2>
-  <p>این موارد را روی تصویر واقعی بررسی کن؛ علامت‌گذاری خودکار و تشخیص قطعه هنوز به موتور بینایی متصل نیست.</p>
+  <p>موارد مشکوک را انتخاب و توضیحات را ثبت کن.</p>
+
   <div id="visualChecks"></div>
-  <label>یادداشت نقاط مشکوک</label><textarea id="visualNote" placeholder="مثلاً اطراف آی‌سی تغذیه آثار تغییر رنگ دیده می‌شود."></textarea>
+
+  <label>یادداشت نقاط مشکوک</label>
+  <textarea id="visualNote" placeholder="توضیحات بررسی ظاهری"></textarea>
+
   <button class="primary" onclick="saveVisualNote()">ذخیره یادداشت تصویر</button>
  </div>
 </section>
 
+<!-- شماتیک -->
 <section id="schematic" class="page">
  <div class="card">
   <h2>شماتیک و نقشه مسیرهای برد</h2>
-  <label>انتخاب پرونده</label><select id="schemCase"></select>
-  <div class="notice">عکس روی و پشت برد به‌تنهایی برای استخراج قطعی شماتیک کافی نیست. مسیرهای زیر قطعات، لایه‌های داخلی و اتصالات پنهان باید با تست پیوستگی و اطلاعات فنی تأیید شوند.</div>
+
+  <label>انتخاب پرونده</label>
+  <select id="schemCase" onchange="renderConnections()"></select>
+
+  <div class="notice">
+   عکس روی و پشت برد به‌تنهایی برای استخراج قطعی شماتیک کافی نیست.
+   مسیرهای پنهان و لایه‌های داخلی باید با تست پیوستگی و اطلاعات فنی تأیید شوند.
+  </div>
+
   <h3>ثبت قطعات و ارتباطات شناخته‌شده</h3>
-  <label>نام قطعه اول</label><input id="partA" placeholder="مثلاً U1 - آی‌سی کنترلر">
-  <label>نام قطعه دوم</label><input id="partB" placeholder="مثلاً D5 - دیود">
-  <label>نوع ارتباط یا مسیر</label><input id="connection" placeholder="مثلاً پایه ۵ آی‌سی به آند دیود">
+
+  <label>نام قطعه اول</label>
+  <input id="partA" placeholder="مثلاً U1 - آی‌سی کنترلر">
+
+  <label>نام قطعه دوم</label>
+  <input id="partB" placeholder="مثلاً D5 - دیود">
+
+  <label>نوع ارتباط یا مسیر</label>
+  <input id="connection" placeholder="مثلاً پایه ۵ آی‌سی به آند دیود">
+
   <label>وضعیت تأیید اتصال</label>
-  <select id="certainty"><option>تأییدنشده</option><option>بررسی‌شده با تست پیوستگی</option><option>بررسی‌شده با شماتیک معتبر</option></select>
+  <select id="certainty">
+   <option>تأییدنشده</option>
+   <option>بررسی‌شده با تست پیوستگی</option>
+   <option>بررسی‌شده با شماتیک معتبر</option>
+  </select>
+
   <button class="primary" onclick="saveConnection()">ثبت ارتباط</button>
+
   <div id="connectionList"></div>
  </div>
+
  <div class="card">
   <h2>نقشه ارتباط قطعات</h2>
-  <div id="diagram" class="result">پس از ثبت ارتباط‌ها، نقشه متنی اینجا نمایش داده می‌شود.</div>
+  <div id="diagram" class="result">پس از ثبت ارتباط‌ها، نقشه اینجا نمایش داده می‌شود.</div>
  </div>
 </section>
 
+<!-- جست‌وجو -->
 <section id="search" class="page">
  <div class="card">
   <h2>جست‌وجوی تخصصی اینترنتی</h2>
-  <p>عبارت جست‌وجو را وارد کن تا منابع فنی مرتبط در مرورگر باز شوند.</p>
+
   <label>شماره قطعه، مدل برد یا موضوع</label>
-  <input id="searchTerm" placeholder="مثلاً A6053، دیتاشیت، شماتیک...">
+  <input id="searchTerm" placeholder="مثلاً A6053، دیتاشیت، شماتیک">
+
   <label>نوع جست‌وجو</label>
   <select id="searchType">
    <option value="general">جست‌وجوی عمومی</option>
@@ -193,50 +358,87 @@ footer{text-align:center;color:#71869b;padding:25px;font-size:11px}
    <option value="repair">تجربه تعمیر و عیب‌یابی</option>
    <option value="replacement">قطعه جایگزین</option>
   </select>
-  <div class="actions"><button class="primary" onclick="webSearch()">جست‌وجو در اینترنت</button></div>
+
+  <div class="actions">
+   <button class="primary" onclick="webSearch()">جست‌وجو در اینترنت</button>
+  </div>
  </div>
+
  <div class="card">
   <h2>منابع پیشنهادی فنی</h2>
-  <div class="caseItem"><strong>Datasheet / دیتاشیت</strong><span class="small">برای مشخصات پایه‌ها، ولتاژها و شرایط کاری قطعه</span></div>
-  <div class="caseItem"><strong>سایت‌های سازندگان قطعات</strong><span class="small">اولویت با اطلاعات رسمی تولیدکننده است.</span></div>
-  <div class="caseItem"><strong>گزارش تعمیرکاران</strong><span class="small">تجربه‌های تعمیراتی باید با مدل برد و اندازه‌گیری واقعی تطبیق داده شوند.</span></div>
+  <div class="caseItem">
+   <strong>Datasheet / دیتاشیت</strong>
+   <span class="small">مشخصات پایه‌ها، ولتاژها و شرایط کاری قطعه</span>
+  </div>
+  <div class="caseItem">
+   <strong>سایت سازندگان قطعات</strong>
+   <span class="small">اولویت با اطلاعات رسمی تولیدکننده است.</span>
+  </div>
+  <div class="caseItem">
+   <strong>گزارش تعمیرکاران</strong>
+   <span class="small">تجربه‌های تعمیراتی باید با مدل برد و اندازه‌گیری واقعی تطبیق داده شوند.</span>
+  </div>
  </div>
 </section>
 
+<!-- آرشیو -->
 <section id="archive" class="page">
  <div class="card">
   <h2>آرشیو پرونده‌های تعمیر</h2>
   <div id="caseList">در حال بارگذاری...</div>
  </div>
 </section>
+
 </main>
-<footer>Board Doctor AI · نسخه توسعه‌ای · اطلاعات پرونده‌ها در حافظه مرورگر همین دستگاه ذخیره می‌شوند.</footer>
+
+<footer>
+ Board Doctor AI · نسخه توسعه‌ای · اطلاعات در حافظه مرورگر همین دستگاه ذخیره می‌شوند.
+</footer>
 
 <script>
+/* پایگاه داده */
 const DB_NAME='BoardDoctorDB';
 const STORE='cases';
+
 let db;
 let cases=[];
 let activeCaseId=null;
 let currentTest=null;
+let selectedTestPhotos=[];
+
 let imageObject=null;
-let imageScale=1, imageX=0, imageY=0, imageRotation=0;
-let dragging=false,lastX=0,lastY=0;
+let imageScale=1;
+let imageX=0;
+let imageY=0;
+let imageRotation=0;
+let dragging=false;
+let lastX=0;
+let lastY=0;
 
 function openDB(){
  return new Promise((resolve,reject)=>{
   const req=indexedDB.open(DB_NAME,1);
+
   req.onupgradeneeded=()=>{
    const d=req.result;
-   if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE,{keyPath:'id'});
+   if(!d.objectStoreNames.contains(STORE)){
+    d.createObjectStore(STORE,{keyPath:'id'});
+   }
   };
-  req.onsuccess=()=>{db=req.result;resolve(db)};
+
+  req.onsuccess=()=>{
+   db=req.result;
+   resolve(db);
+  };
+
   req.onerror=()=>reject(req.error);
  });
 }
+
 function store(mode='readonly'){
  return db.transaction(STORE,mode).objectStore(STORE);
 }
+
 function getAll(){
  return new Promise((resolve,reject)=>{
   const r=store().getAll();
@@ -244,6 +446,7 @@ function getAll(){
   r.onerror=()=>reject(r.error);
  });
 }
+
 function putCase(c){
  return new Promise((resolve,reject)=>{
   const r=store('readwrite').put(c);
@@ -251,6 +454,7 @@ function putCase(c){
   r.onerror=()=>reject(r.error);
  });
 }
+
 function deleteCase(id){
  return new Promise((resolve,reject)=>{
   const r=store('readwrite').delete(id);
@@ -258,260 +462,910 @@ function deleteCase(id){
   r.onerror=()=>reject(r.error);
  });
 }
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function escapeHTML(s){
- return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function uid(){
+ return Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 }
+
+function escapeHTML(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+/* پیمایش صفحات */
 function showPage(id){
- document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));
- document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
- if(id==='archive') renderArchive();
- if(id==='diagnosis') refreshSelectors();
- if(id==='image') refreshSelectors();
- if(id==='schematic') refreshSelectors();
+ document.querySelectorAll('.page').forEach(x=>{
+  x.classList.toggle('active',x.id===id);
+ });
+
+ document.querySelectorAll('nav button').forEach(x=>{
+  x.classList.toggle('active',x.dataset.page===id);
+ });
+
+ if(id==='archive')renderArchive();
+ if(id==='diagnosis')refreshSelectors();
+ if(id==='image')refreshSelectors();
+ if(id==='schematic')refreshSelectors();
+
  window.scrollTo(0,0);
 }
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
+document.querySelectorAll('nav button').forEach(b=>{
+ b.addEventListener('click',()=>showPage(b.dataset.page));
+});
+
+/* بارگذاری اطلاعات */
 async function refresh(){
  cases=await getAll();
  cases.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+
  document.getElementById('caseCount').textContent=cases.length;
- document.getElementById('testCount').textContent=cases.reduce((n,c)=>n+(c.tests||[]).length,0);
+
+ document.getElementById('testCount').textContent=
+ cases.reduce((n,c)=>n+(c.tests||[]).length,0);
+
  refreshSelectors();
  renderArchive();
 }
+
 function refreshSelectors(){
- const configs=[['diagCase','انتخاب پرونده'],['imageCase','انتخاب پرونده'],['schemCase','انتخاب پرونده']];
+ const configs=[
+  ['diagCase','انتخاب پرونده'],
+  ['imageCase','انتخاب پرونده'],
+  ['schemCase','انتخاب پرونده']
+ ];
+
  configs.forEach(([id,placeholder])=>{
-  const el=document.getElementById(id);if(!el)return;
+  const el=document.getElementById(id);
+  if(!el)return;
+
   const old=el.value;
-  el.innerHTML='<option value="">'+placeholder+'</option>'+cases.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.device||c.name||'دستگاه')} - ${escapeHTML(c.model||'')}</option>`).join('');
-  if(cases.some(c=>c.id===old))el.value=old;
-  else if(activeCaseId&&cases.some(c=>c.id===activeCaseId))el.value=activeCaseId;
+
+  el.innerHTML='<option value="">'+placeholder+'</option>'+
+   cases.map(c=>`
+    <option value="${escapeHTML(c.id)}">
+     ${escapeHTML(c.device||c.name||'دستگاه')} - ${escapeHTML(c.model||'')}
+    </option>
+   `).join('');
+
+  if(cases.some(c=>c.id===old)){
+   el.value=old;
+  }else if(activeCaseId&&cases.some(c=>c.id===activeCaseId)){
+   el.value=activeCaseId;
+  }
  });
 }
-function fileBlob(input){
- return input.files&&input.files[0]?input.files[0]:null;
-}
-function createCase(){
- const device=document.getElementById('device').value.trim();
- if(!device){alert('نام دستگاه را وارد کن.');return}
- const front=fileBlob(document.getElementById('frontFile'));
- const back=fileBlob(document.getElementById('backFile'));
- const c={
-  id:uid(),device,model:document.getElementById('model').value.trim(),
-  board:document.getElementById('board').value.trim(),
-  boardType:document.getElementById('boardType').value,
-  symptoms:document.getElementById('symptoms').value.trim(),
-  front:front,back:back,extraPhotos:[],tests:[],connections:[],
-  visualNotes:[],createdAt:Date.now()
- };
- putCase(c).then(async()=>{
-  activeCaseId=c.id;
-  alert('پرونده ذخیره شد.');
-  ['device','model','board','symptoms'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('frontFile').value='';
-  document.getElementById('backFile').value='';
-  await refresh();showPage('diagnosis');
- }).catch(e=>alert('خطا در ذخیره پرونده: '+e.message));
-}
+
 function selectedCase(id){
  return cases.find(c=>c.id===id);
 }
+
+function fileBlob(input){
+ return input.files&&input.files[0]?input.files[0]:null;
+}
+
+/* پیش‌نمایش تصاویر پرونده */
+function previewNew(){
+ const root=document.getElementById('newPreviews');
+ root.innerHTML='';
+
+ [['frontFile','روی برد'],['backFile','پشت برد']].forEach(([id,title])=>{
+  const f=fileBlob(document.getElementById(id));
+  if(!f)return;
+
+  const url=URL.createObjectURL(f);
+
+  const box=document.createElement('div');
+  box.innerHTML=`<div class="small">${title}</div><img class="preview">`;
+  box.querySelector('img').src=url;
+  root.appendChild(box);
+ });
+}
+
+document.getElementById('frontFile').addEventListener('change',previewNew);
+document.getElementById('backFile').addEventListener('change',previewNew);
+
+/* ایجاد پرونده */
+async function createCase(){
+ const device=document.getElementById('device').value.trim();
+
+ if(!device){
+  alert('نام دستگاه را وارد کن.');
+  return;
+ }
+
+ const c={
+  id:uid(),
+  device,
+  model:document.getElementById('model').value.trim(),
+  board:document.getElementById('board').value.trim(),
+  boardType:document.getElementById('boardType').value,
+  symptoms:document.getElementById('symptoms').value.trim(),
+  front:fileBlob(document.getElementById('frontFile')),
+  back:fileBlob(document.getElementById('backFile')),
+  extraPhotos:[],
+  tests:[],
+  connections:[],
+  visualNotes:[],
+  createdAt:Date.now()
+ };
+
+ try{
+  await putCase(c);
+  activeCaseId=c.id;
+
+  ['device','model','board','symptoms'].forEach(id=>{
+   document.getElementById(id).value='';
+  });
+
+  document.getElementById('frontFile').value='';
+  document.getElementById('backFile').value='';
+  document.getElementById('newPreviews').innerHTML='';
+
+  await refresh();
+  alert('پرونده ذخیره شد.');
+  showPage('diagnosis');
+
+ }catch(e){
+  alert('خطا در ذخیره پرونده: '+e.message);
+ }
+}
+
+/* برنامه تست */
+const testPlans={
+ noPower:[
+  {
+   title:'بررسی ایمنی و بازدید ظاهری',
+   power:'برق کاملاً قطع؛ پیش از لمس مدار، تخلیه و نبود ولتاژ خازن‌ها را با روش ایمن تأیید کن.',
+   meter:'بدون مولتی‌متر؛ بازدید چشمی',
+   where:'فیوز، ورودی برق، آثار سوختگی، ترک و اتصالات لحیم',
+   expected:'نبود سوختگی، ترک یا قطعه شکسته',
+   why:'آسیب ظاهری و اتصالات معیوب می‌توانند علت اولیه باشند.'
+  },
+  {
+   title:'بررسی اتصال کوتاه ورودی',
+   power:'فقط پس از قطع برق و اطمینان از تخلیه خازن‌ها',
+   meter:'مولتی‌متر روی مقاومت یا تست پیوستگی',
+   where:'دو سر ورودی DC یا ریل اصلی، مطابق ساختار مدار',
+   expected:'نباید اتصال کوتاه پایدار و غیرعادی وجود داشته باشد',
+   why:'اتصال کوتاه در ورودی می‌تواند مانع راه‌اندازی شود.'
+  },
+  {
+   title:'بررسی مسیر تغذیه',
+   power:'برق قطع؛ تست پیوستگی',
+   meter:'مولتی‌متر روی بوق یا اهم',
+   where:'از ورودی تغذیه تا فیوز و مسیرهای اصلی',
+   expected:'پیوستگی مسیر مطابق طراحی',
+   why:'قطع‌شدن مسیر یا فیوز باز می‌تواند تغذیه را متوقف کند.'
+  }
+ ],
+
+ fuse:[
+  {
+   title:'بررسی اتصال کوتاه پس از فیوز',
+   power:'برق قطع و خازن‌ها تخلیه و نبود ولتاژ تأیید شود',
+   meter:'اهم یا تست پیوستگی',
+   where:'باس DC پس از یکسوساز، فقط با شناخت ایمن مدار',
+   expected:'اتصال کوتاه پایدار نباید وجود داشته باشد',
+   why:'پل دیود، خازن یا کلید قدرت ممکن است اتصال کوتاه شده باشد.'
+  },
+  {
+   title:'بررسی قطعات قدرت',
+   power:'برق قطع و خازن‌ها تخلیه‌شده',
+   meter:'حالت تست دیود',
+   where:'پایه‌های قطعات قدرت با توجه به دیتاشیت',
+   expected:'الگوی اندازه‌گیری متناسب با نوع قطعه',
+   why:'خرابی قطعات قدرت می‌تواند باعث سوختن فیوز شود.'
+  }
+ ],
+
+ noOutput:[
+  {
+   title:'شناسایی ریل خروجی',
+   power:'ابتدا مشخص کن خروجی کم‌ولتاژ و ایمن است یا خیر.',
+   meter:'مولتی‌متر روی ولتاژ DC؛ فقط در بخش ایمن و کم‌ولتاژ',
+   where:'خروجی مشخص‌شده روی برد',
+   expected:'مقدار نامی درج‌شده روی برد یا مشخصات دستگاه',
+   why:'باید مشخص شود خروجی واقعاً صفر است یا افت دارد.'
+  },
+  {
+   title:'بررسی یکسوساز و فیلتر خروجی',
+   power:'برق قطع و خازن تخلیه‌شده',
+   meter:'تست دیود یا اهم',
+   where:'دیودهای خروجی و خازن فیلتر',
+   expected:'رفتار متناسب با نوع قطعه',
+   why:'خرابی مسیر یکسوسازی یا فیلتر می‌تواند خروجی را مختل کند.'
+  }
+ ],
+
+ lowOutput:[
+  {
+   title:'اندازه‌گیری خروجی در شرایط مشخص',
+   power:'فقط خروجی کم‌ولتاژ ایمن و با رعایت ایزولاسیون',
+   meter:'ولتاژ DC',
+   where:'ترمینال خروجی و زمین ثانویه',
+   expected:'مقدار نامی درج‌شده روی دستگاه',
+   why:'اندازه‌گیری بدون بار و با بار می‌تواند نتایج متفاوتی بدهد.'
+  },
+  {
+   title:'بررسی خازن‌های خروجی',
+   power:'برق قطع و خازن‌ها تخلیه‌شده',
+   meter:'ESR متر در صورت وجود',
+   where:'خازن‌های فیلتر خروجی',
+   expected:'ظرفیت و ESR در محدوده دیتاشیت',
+   why:'افزایش ESR یا افت ظرفیت می‌تواند موجب افت ولتاژ شود.'
+  }
+ ],
+
+ overheat:[
+  {
+   title:'ثبت قطعه داغ و شرایط آن',
+   power:'بدون لمس قطعات؛ در صورت احتمال برق شهر دستگاه را خاموش کن',
+   meter:'ترمومتر غیرتماسی در صورت وجود',
+   where:'قطعه داغ و قطعات اطراف',
+   expected:'دمای مجاز طبق دیتاشیت قطعه',
+   why:'دمای غیرعادی می‌تواند ناشی از بار زیاد یا خرابی باشد.'
+  }
+ ],
+
+ intermittent:[
+  {
+   title:'ثبت شرایط وقوع خرابی',
+   power:'بدون دستکاری برد برق‌دار',
+   meter:'بررسی ظاهری و ثبت شرایط',
+   where:'کانکتورها، لحیم‌ها، کابل‌ها و قطعات حساس به دما',
+   expected:'عدم قطعی مکانیکی و اتصال ناپایدار',
+   why:'خرابی متناوب گاهی ناشی از ترک لحیم یا اتصال مکانیکی است.'
+  }
+ ],
+
+ other:[
+  {
+   title:'جمع‌آوری اطلاعات اولیه',
+   power:'ابتدا وضعیت ایمنی و ولتاژهای خطرناک را مشخص کن',
+   meter:'متناسب با مدار',
+   where:'محل مرتبط با علامت خرابی',
+   expected:'بر اساس مشخصات دستگاه و دیتاشیت',
+   why:'قبل از تست باید نوع مدار و علائم دقیق روشن شود.'
+  }
+ ]
+};
+
+let planIndex=0;
+
+/* انتخاب پرونده در عیب‌یابی */
 function selectDiagnosisCase(){
  activeCaseId=document.getElementById('diagCase').value;
  const c=selectedCase(activeCaseId);
- document.getElementById('diagInfo').textContent=c?`${c.device||''} | ${c.model||''} | ${c.symptoms||'بدون شرح خرابی'}`:'پرونده‌ای انتخاب نشده است.';
+
+ document.getElementById('diagInfo').textContent=c?
+  `${c.device||''} | ${c.model||''} | ${c.symptoms||'بدون شرح خرابی'}`:
+  'پرونده‌ای انتخاب نشده است.';
+
  renderTests();
 }
-const testPlans={
- noPower:[
-  {title:'بررسی ایمنی و بازدید ظاهری',power:'برق کاملاً قطع؛ پیش از لمس مدار، تخلیه و نبود ولتاژ خازن‌ها را با روش ایمن تأیید کن.',meter:'بدون مولتی‌متر؛ بازدید چشمی',where:'فیوز، ورودی برق، آثار سوختگی، ترک و اتصالات لحیم',expected:'نبود سوختگی، ترک یا قطعه شکسته',why:'آسیب ظاهری و اتصالات معیوب می‌توانند علت اولیه باشند.'},
-  {title:'بررسی اتصال کوتاه ورودی',power:'فقط پس از قطع برق و اطمینان از تخلیه خازن‌ها',meter:'مولتی‌متر روی مقاومت یا تست پیوستگی',where:'دو سر ورودی DC یا ریل اصلی، مطابق ساختار مدار',expected:'نباید اتصال کوتاه پایدار و غیرعادی وجود داشته باشد',why:'اتصال کوتاه در ورودی می‌تواند مانع راه‌اندازی شود.'},
-  {title:'بررسی مسیر تغذیه',power:'برق قطع؛ تست پیوستگی',meter:'مولتی‌متر روی بوق یا اهم',where:'از ورودی تغذیه تا فیوز، مقاومت ورودی و مسیرهای اصلی',expected:'پیوستگی مسیر مطابق طراحی',why:'قطع‌شدن مسیر یا فیوز باز می‌تواند تغذیه را متوقف کند.'}
- ],
- fuse:[
-  {title:'بررسی اتصال کوتاه پس از فیوز',power:'برق قطع و خازن‌ها تخلیه و نبود ولتاژ تأیید شود',meter:'اهم یا تست پیوستگی',where:'دو سر باس DC پس از یکسوساز، فقط با شناخت ایمن مدار',expected:'اتصال کوتاه پایدار نباید وجود داشته باشد',why:'پل دیود، خازن یا کلید قدرت ممکن است اتصال کوتاه شده باشد.'},
-  {title:'بررسی قطعات قدرت',power:'برق قطع و خازن‌ها تخلیه‌شده',meter:'حالت تست دیود',where:'پایه‌های قطعات قدرت با توجه به دیتاشیت',expected:'الگوی اندازه‌گیری متناسب با نوع قطعه',why:'خرابی قطعات قدرت می‌تواند باعث سوختن فیوز شود.'}
- ],
- noOutput:[
-  {title:'شناسایی ریل خروجی',power:'ابتدا مشخص کن خروجی ایزوله و کم‌ولتاژ است یا خیر.',meter:'مولتی‌متر روی ولتاژ DC؛ فقط در بخش ایمن و کم‌ولتاژ',where:'خروجی مشخص‌شده روی برد',expected:'مقدار نامی درج‌شده روی برد یا مشخصات دستگاه',why:'باید مشخص شود خروجی واقعاً صفر است یا افت دارد.'},
-  {title:'بررسی یکسوساز و فیلتر خروجی',power:'برق قطع و خازن تخلیه‌شده برای تست مقاومت/دیود',meter:'تست دیود یا اهم',where:'دیودهای خروجی و خازن فیلتر',expected:'رفتار غیراتصال‌کوتاه و متناسب با نوع قطعه',why:'خرابی مسیر یکسوسازی یا فیلتر می‌تواند خروجی را مختل کند.'}
- ],
- lowOutput:[
-  {title:'اندازه‌گیری خروجی در شرایط مشخص',power:'فقط خروجی کم‌ولتاژ ایمن و با رعایت ایزولاسیون',meter:'ولتاژ DC',where:'ترمینال خروجی و زمین ثانویه',expected:'مقدار نامی درج‌شده روی دستگاه',why:'اندازه‌گیری بدون بار و با بار می‌تواند نتایج متفاوتی بدهد.'},
-  {title:'بررسی خازن‌های خروجی',power:'برق قطع و خازن‌ها تخلیه‌شده',meter:'ESR متر در صورت وجود؛ در غیر این صورت بررسی ظاهری',where:'خازن‌های فیلتر خروجی',expected:'ظرفیت و ESR در محدوده دیتاشیت',why:'افزایش ESR یا افت ظرفیت می‌تواند موجب افت ولتاژ شود.'}
- ],
- overheat:[
-  {title:'ثبت قطعه داغ و شرایط آن',power:'بدون لمس قطعات؛ در صورت احتمال برق شهر دستگاه را خاموش کن',meter:'ترمومتر غیرتماسی در صورت وجود',where:'قطعه داغ و قطعات اطراف',expected:'دمای مجاز طبق دیتاشیت قطعه',why:'دمای غیرعادی می‌تواند ناشی از بار زیاد یا خرابی باشد.'}
- ],
- intermittent:[
-  {title:'ثبت شرایط وقوع خرابی',power:'بدون دستکاری برد برق‌دار',meter:'بررسی ظاهری و ثبت شرایط',where:'کانکتورها، لحیم‌ها، کابل‌ها و قطعات حساس به دما',expected:'عدم قطعی مکانیکی و اتصال ناپایدار',why:'خرابی متناوب گاهی ناشی از ترک لحیم یا اتصال مکانیکی است.'}
- ],
- other:[
-  {title:'جمع‌آوری اطلاعات اولیه',power:'ابتدا وضعیت ایمنی و ولتاژهای خطرناک را مشخص کن',meter:'متناسب با مدار',where:'محل مرتبط با علامت خرابی',expected:'بر اساس مشخصات دستگاه و دیتاشیت',why:'قبل از تست باید نوع مدار و علائم دقیق روشن شود.'}
- ]
-};
-let planIndex=0;
+
 function startDiagnosis(){
  const id=document.getElementById('diagCase').value;
- if(!id){alert('ابتدا پرونده را انتخاب کن.');return}
- activeCaseId=id;planIndex=0;showTest();
+
+ if(!id){
+  alert('ابتدا پرونده را انتخاب کن.');
+  return;
+ }
+
+ activeCaseId=id;
+ planIndex=0;
+ showTest();
 }
+
 function showTest(){
  const type=document.getElementById('faultType').value;
  const plan=testPlans[type]||testPlans.other;
+
  if(planIndex>=plan.length){
-  document.getElementById('testGuide').innerHTML='<div class="good">مراحل پایه این راهنما تمام شد. بر اساس نتایج ثبت‌شده، مرحله بعد باید با اطلاعات بیشتر و بررسی تخصصی تعیین شود.</div>';
+  document.getElementById('testGuide').innerHTML=
+   '<div class="good">مراحل پایه این راهنما تمام شد. برای تعیین مرحله بعد، اطلاعات بیشتر و اندازه‌گیری‌های واقعی لازم است.</div>';
   return;
  }
+
  currentTest=plan[planIndex];
+
  document.getElementById('testGuide').innerHTML=`
  <div class="result">
- <span class="tag">مرحله ${planIndex+1} از ${plan.length}</span>
- <h3>${escapeHTML(currentTest.title)}</h3>
- <p><b>وضعیت برق:</b> ${escapeHTML(currentTest.power)}</p>
- <p><b>حالت ابزار:</b> ${escapeHTML(currentTest.meter)}</p>
- <p><b>محل تست:</b> ${escapeHTML(currentTest.where)}</p>
- <p><b>نتیجه مورد انتظار:</b> ${escapeHTML(currentTest.expected)}</p>
- <p><b>دلیل تست:</b> ${escapeHTML(currentTest.why)}</p>
- <div class="notice">اگر مدار به برق شهر یا ولتاژ خطرناک متصل است و آموزش و تجهیزات ایمنی کافی نداری، اندازه‌گیری زنده انجام نده. این راهنما جایگزین دستورالعمل ایمنی سازنده نیست.</div>
+  <span class="tag">مرحله ${planIndex+1} از ${plan.length}</span>
+  <h3>${escapeHTML(currentTest.title)}</h3>
+  <p><b>وضعیت برق:</b> ${escapeHTML(currentTest.power)}</p>
+  <p><b>حالت ابزار:</b> ${escapeHTML(currentTest.meter)}</p>
+  <p><b>محل تست:</b> ${escapeHTML(currentTest.where)}</p>
+  <p><b>نتیجه مورد انتظار:</b> ${escapeHTML(currentTest.expected)}</p>
+  <p><b>دلیل تست:</b> ${escapeHTML(currentTest.why)}</p>
+  <div class="notice">
+   اگر مدار به برق شهر یا ولتاژ خطرناک متصل است و آموزش و تجهیزات ایمنی کافی نداری، اندازه‌گیری زنده انجام نده.
+  </div>
  </div>`;
 }
-function nextTest(){planIndex++;showTest()}
-async function saveMeasurement(){
- if(!activeCaseId){alert('ابتدا پرونده را انتخاب و عیب‌یابی را شروع کن.');return}
- const c=selectedCase(activeCaseId);if(!c)return;
- const value=document.getElementById('measurement').value.trim();
- if(!value){alert('مقدار یا نتیجه تست را وارد کن.');return}
- c.tests=c.tests||[];
- c.tests.push({id:uid(),title:currentTest?.title||'تست ثبت‌شده',guide:currentTest?.where||'',value,unit:document.getElementById('unit').value,note:document.getElementById('testNote').value,createdAt:Date.now()});
- await putCase(c);await refresh();
- document.getElementById('measurement').value='';
- document.getElementById('testNote').value='';
- renderTests();alert('نتیجه تست ذخیره شد.');
+
+function nextTest(){
+ planIndex++;
+ showTest();
 }
+
+/* پیوست عکس به تست */
+function handleTestPhotos(input){
+ const files=[...(input.files||[])];
+
+ if(!files.length)return;
+
+ const validFiles=files.filter(file=>file.type.startsWith('image/'));
+
+ if(validFiles.length!==files.length){
+  alert('فقط فایل تصویری قابل انتخاب است.');
+ }
+
+ selectedTestPhotos.push(...validFiles);
+
+ renderTestPhotoPreview();
+
+ // امکان انتخاب دوباره همان فایل
+ input.value='';
+}
+
+function renderTestPhotoPreview(){
+ const root=document.getElementById('testPhotoPreview');
+ root.innerHTML='';
+
+ selectedTestPhotos.forEach((file,index)=>{
+  const url=URL.createObjectURL(file);
+
+  const box=document.createElement('div');
+  box.className='photo-box';
+
+  const img=document.createElement('img');
+  img.src=url;
+
+  const title=document.createElement('div');
+  title.className='small';
+  title.textContent=file.name||'تصویر پیوست‌شده';
+
+  const btn=document.createElement('button');
+  btn.className='danger';
+  btn.style.width='100%';
+  btn.style.marginTop='7px';
+  btn.textContent='حذف عکس';
+  btn.onclick=()=>removeTestPhoto(index);
+
+  box.appendChild(img);
+  box.appendChild(title);
+  box.appendChild(btn);
+
+  root.appendChild(box);
+ });
+}
+
+function removeTestPhoto(index){
+ selectedTestPhotos.splice(index,1);
+ renderTestPhotoPreview();
+}
+
+document.getElementById('testCamera').addEventListener('change',function(){
+ handleTestPhotos(this);
+});
+
+document.getElementById('testGallery').addEventListener('change',function(){
+ handleTestPhotos(this);
+});
+
+/* ذخیره نتیجه و عکس‌های تست */
+async function saveMeasurement(){
+ if(!activeCaseId){
+  alert('ابتدا پرونده را انتخاب و عیب‌یابی را شروع کن.');
+  return;
+ }
+
+ const c=selectedCase(activeCaseId);
+
+ if(!c){
+  alert('پرونده انتخاب‌شده پیدا نشد.');
+  return;
+ }
+
+ const value=document.getElementById('measurement').value.trim();
+
+ if(!value){
+  alert('مقدار یا نتیجه تست را وارد کن.');
+  return;
+ }
+
+ c.tests=c.tests||[];
+
+ const test={
+  id:uid(),
+  title:currentTest?.title||'تست ثبت‌شده',
+  guide:currentTest?.where||'',
+  power:currentTest?.power||'',
+  meter:currentTest?.meter||'',
+  expected:currentTest?.expected||'',
+  value:value,
+  unit:document.getElementById('unit').value,
+  note:document.getElementById('testNote').value.trim(),
+
+  // عکس‌ها به صورت Blob داخل IndexedDB ذخیره می‌شوند
+  photos:[...selectedTestPhotos],
+
+  createdAt:Date.now()
+ };
+
+ try{
+  c.tests.push(test);
+  await putCase(c);
+
+  document.getElementById('measurement').value='';
+  document.getElementById('testNote').value='';
+  selectedTestPhotos=[];
+
+  document.getElementById('testCamera').value='';
+  document.getElementById('testGallery').value='';
+  document.getElementById('testPhotoPreview').innerHTML='';
+
+  await refresh();
+  renderTests();
+
+  alert('نتیجه تست و تصاویر پیوست‌شده ذخیره شدند.');
+
+ }catch(e){
+  // در صورت خطا، عکس‌ها و اطلاعات فرم پاک نمی‌شوند
+  c.tests=c.tests.filter(t=>t.id!==test.id);
+  alert('ذخیره انجام نشد. ممکن است فضای ذخیره‌سازی گوشی کافی نباشد: '+e.message);
+ }
+}
+
+/* نمایش سوابق تست همراه عکس */
 function renderTests(){
  const c=selectedCase(activeCaseId);
  const el=document.getElementById('testHistory');
- if(!c){el.innerHTML='';return}
- el.innerHTML='<h3>سوابق اندازه‌گیری این پرونده</h3>'+((c.tests||[]).map((t,i)=>`<div class="caseItem"><strong>${i+1}. ${escapeHTML(t.title||'تست')}</strong><span class="tag">${escapeHTML(t.value||'')}</span><span class="tag">${escapeHTML(t.unit||'')}</span><p>${escapeHTML(t.note||'')}</p></div>`).join('')||'<p>هنوز تستی ثبت نشده است.</p>');
+
+ if(!c){
+  el.innerHTML='';
+  return;
+ }
+
+ const tests=c.tests||[];
+
+ if(!tests.length){
+  el.innerHTML='<h3>سوابق اندازه‌گیری این پرونده</h3><p>هنوز تستی ثبت نشده است.</p>';
+  return;
+ }
+
+ el.innerHTML='<h3>سوابق اندازه‌گیری این پرونده</h3>';
+
+ tests.forEach((t,i)=>{
+  const box=document.createElement('div');
+  box.className='caseItem';
+
+  const title=document.createElement('strong');
+  title.textContent=(i+1)+'. '+(t.title||'تست');
+
+  const value=document.createElement('span');
+  value.className='tag';
+  value.textContent=t.value||'';
+
+  const unit=document.createElement('span');
+  unit.className='tag';
+  unit.textContent=t.unit||'';
+
+  const note=document.createElement('p');
+  note.textContent=t.note||'بدون توضیحات';
+
+  box.appendChild(title);
+  box.appendChild(value);
+  box.appendChild(unit);
+  box.appendChild(note);
+
+  const photos=t.photos||[];
+
+  if(photos.length){
+   const heading=document.createElement('h3');
+   heading.textContent='تصاویر پیوست این تست ('+photos.length+')';
+   box.appendChild(heading);
+
+   const grid=document.createElement('div');
+   grid.className='photo-grid';
+
+   photos.forEach(photo=>{
+    if(!(photo instanceof Blob))return;
+
+    const img=document.createElement('img');
+    img.className='preview';
+    img.src=URL.createObjectURL(photo);
+    img.alt='تصویر تست';
+
+    const wrap=document.createElement('div');
+    wrap.className='photo-box';
+    wrap.appendChild(img);
+    grid.appendChild(wrap);
+   });
+
+   box.appendChild(grid);
+  }else{
+   const noPhoto=document.createElement('div');
+   noPhoto.className='small';
+   noPhoto.textContent='برای این تست عکسی پیوست نشده است.';
+   box.appendChild(noPhoto);
+  }
+
+  el.appendChild(box);
+ });
 }
+
+/* آرشیو */
 function renderArchive(){
  const el=document.getElementById('caseList');
- if(!cases.length){el.innerHTML='<p>هنوز پرونده‌ای ثبت نشده است.</p>';return}
- el.innerHTML=cases.map(c=>`
- <div class="caseItem">
- <strong>${escapeHTML(c.device||c.name||'دستگاه بدون نام')}</strong>
- <div>${escapeHTML(c.model||'')} · ${escapeHTML(c.board||'')}</div>
- <p>${escapeHTML(c.symptoms||c.fault||'بدون شرح خرابی')}</p>
- <span class="tag">${(c.tests||[]).length} تست</span>
- <div class="actions">
- <button onclick="openCase('${c.id}','diagnosis')">عیب‌یابی</button>
- <button class="secondary" onclick="openCase('${c.id}','image')">تصاویر</button>
- <button class="secondary" onclick="openCase('${c.id}','schematic')">شماتیک</button>
- <button class="danger" onclick="removeCase('${c.id}')">حذف</button>
- </div></div>`).join('');
+
+ if(!cases.length){
+  el.innerHTML='<p>هنوز پرونده‌ای ثبت نشده است.</p>';
+  return;
+ }
+
+ el.innerHTML='';
+
+ cases.forEach(c=>{
+  const box=document.createElement('div');
+  box.className='caseItem';
+
+  const title=document.createElement('strong');
+  title.textContent=c.device||c.name||'دستگاه بدون نام';
+
+  const info=document.createElement('div');
+  info.textContent=(c.model||'')+' · '+(c.board||'');
+
+  const symptoms=document.createElement('p');
+  symptoms.textContent=c.symptoms||c.fault||'بدون شرح خرابی';
+
+  const tag=document.createElement('span');
+  tag.className='tag';
+  tag.textContent=(c.tests||[]).length+' تست';
+
+  const actions=document.createElement('div');
+  actions.className='actions';
+
+  const buttons=[
+   ['عیب‌یابی','',()=>openCase(c.id,'diagnosis')],
+   ['تصاویر','secondary',()=>openCase(c.id,'image')],
+   ['شماتیک','secondary',()=>openCase(c.id,'schematic')],
+   ['حذف','danger',()=>removeCase(c.id)]
+  ];
+
+  buttons.forEach(([text,cls,fn])=>{
+   const b=document.createElement('button');
+   b.textContent=text;
+   if(cls)b.className=cls;
+   b.onclick=fn;
+   actions.appendChild(b);
+  });
+
+  box.appendChild(title);
+  box.appendChild(info);
+  box.appendChild(symptoms);
+  box.appendChild(tag);
+  box.appendChild(actions);
+
+  el.appendChild(box);
+ });
 }
+
 function openCase(id,page){
- activeCaseId=id;refreshSelectors();
+ activeCaseId=id;
+ refreshSelectors();
+
  document.getElementById('diagCase').value=id;
  document.getElementById('imageCase').value=id;
  document.getElementById('schemCase').value=id;
- selectDiagnosisCase();loadCaseImages();renderConnections();
+
+ selectDiagnosisCase();
+ loadCaseImages();
+ renderConnections();
+
  showPage(page);
 }
+
 async function removeCase(id){
  if(!confirm('این پرونده و اطلاعات ذخیره‌شده آن حذف شود؟'))return;
+
  await deleteCase(id);
+
  if(activeCaseId===id)activeCaseId=null;
+
  await refresh();
 }
+
+/* تصاویر پرونده و ذره‌بین */
 function getPhoto(c,which){
  if(!c)return null;
- if(which==='front')return c.front||c.frontImage||c.frontPhoto||null;
+
+ if(which==='front'){
+  return c.front||c.frontImage||c.frontPhoto||null;
+ }
+
  return c.back||c.backImage||c.backPhoto||null;
 }
-function blobURL(blob){return blob?URL.createObjectURL(blob):null}
+
 function loadCaseImages(){
  const id=document.getElementById('imageCase').value;
  activeCaseId=id;
  drawImage();
 }
+
 function drawImage(){
  const c=selectedCase(document.getElementById('imageCase').value||activeCaseId);
  const canvas=document.getElementById('zoomCanvas');
  const ctx=canvas.getContext('2d');
+
  ctx.clearRect(0,0,canvas.width,canvas.height);
- if(!c){ctx.fillStyle='#91a7bc';ctx.fillText('پرونده‌ای انتخاب نشده است',30,50);return}
+
+ if(!c){
+  ctx.fillStyle='#91a7bc';
+  ctx.font='24px Tahoma';
+  ctx.fillText('پرونده‌ای انتخاب نشده است',30,50);
+  return;
+ }
+
  const blob=getPhoto(c,document.getElementById('imageChoice').value);
- if(!blob){ctx.fillStyle='#91a7bc';ctx.font='24px Tahoma';ctx.fillText('تصویری برای این سمت ثبت نشده است',30,60);return}
- const url=blobURL(blob);
+
+ if(!blob){
+  ctx.fillStyle='#91a7bc';
+  ctx.font='24px Tahoma';
+  ctx.fillText('تصویری برای این سمت ثبت نشده است',30,60);
+  return;
+ }
+
+ const url=URL.createObjectURL(blob);
  const img=new Image();
+
  img.onload=()=>{
-  imageObject=img;imageScale=1;imageX=0;imageY=0;imageRotation=0;
-  paintCanvas();URL.revokeObjectURL(url);
+  imageObject=img;
+  imageScale=1;
+  imageX=0;
+  imageY=0;
+  imageRotation=0;
+  paintCanvas();
+  URL.revokeObjectURL(url);
  };
- img.onerror=()=>{ctx.fillStyle='#ff6677';ctx.fillText('خطا در خواندن تصویر',30,50);URL.revokeObjectURL(url)};
+
+ img.onerror=()=>{
+  ctx.fillStyle='#ff6677';
+  ctx.fillText('خطا در خواندن تصویر',30,50);
+  URL.revokeObjectURL(url);
+ };
+
  img.src=url;
 }
+
 function paintCanvas(){
- const canvas=document.getElementById('zoomCanvas');const ctx=canvas.getContext('2d');
+ const canvas=document.getElementById('zoomCanvas');
+ const ctx=canvas.getContext('2d');
+
  ctx.clearRect(0,0,canvas.width,canvas.height);
+
  if(!imageObject)return;
- ctx.save();ctx.translate(canvas.width/2+imageX,canvas.height/2+imageY);ctx.rotate(imageRotation);
- const w=imageObject.width*imageScale,h=imageObject.height*imageScale;
- const fit=Math.min(canvas.width/imageObject.width,canvas.height/imageObject.height);
- const scale=imageScale*Math.min(1,fit);
- ctx.drawImage(imageObject,-imageObject.width*scale/2,-imageObject.height*scale/2,imageObject.width*scale,imageObject.height*scale);
+
+ ctx.save();
+
+ ctx.translate(
+  canvas.width/2+imageX,
+  canvas.height/2+imageY
+ );
+
+ ctx.rotate(imageRotation);
+
+ const fit=Math.min(
+  canvas.width/imageObject.width,
+  canvas.height/imageObject.height
+ );
+
+ const scale=imageScale*fit;
+ const w=imageObject.width*scale;
+ const h=imageObject.height*scale;
+
+ ctx.drawImage(
+  imageObject,
+  -w/2,
+  -h/2,
+  w,
+  h
+ );
+
  ctx.restore();
 }
-function zoom(f){imageScale=Math.max(.5,Math.min(8,imageScale*f));paintCanvas()}
-function resetZoom(){imageScale=1;imageX=0;imageY=0;imageRotation=0;paintCanvas()}
-function rotateImage(){imageRotation+=Math.PI/2;paintCanvas()}
+
+function zoom(f){
+ imageScale=Math.max(.5,Math.min(8,imageScale*f));
+ paintCanvas();
+}
+
+function resetZoom(){
+ imageScale=1;
+ imageX=0;
+ imageY=0;
+ imageRotation=0;
+ paintCanvas();
+}
+
+function rotateImage(){
+ imageRotation+=Math.PI/2;
+ paintCanvas();
+}
+
 const canvas=document.getElementById('zoomCanvas');
-canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!dragging)return;imageX+=(e.clientX-lastX)*canvas.width/canvas.clientWidth;imageY+=(e.clientY-lastY)*canvas.height/canvas.clientHeight;lastX=e.clientX;lastY=e.clientY;paintCanvas()});
+
+canvas.addEventListener('pointerdown',e=>{
+ dragging=true;
+ lastX=e.clientX;
+ lastY=e.clientY;
+ canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+
+ imageX+=(e.clientX-lastX)*canvas.width/canvas.clientWidth;
+ imageY+=(e.clientY-lastY)*canvas.height/canvas.clientHeight;
+
+ lastX=e.clientX;
+ lastY=e.clientY;
+
+ paintCanvas();
+});
+
 canvas.addEventListener('pointerup',()=>dragging=false);
 canvas.addEventListener('pointercancel',()=>dragging=false);
+
+/* یادداشت بررسی ظاهری */
 document.getElementById('visualChecks').innerHTML=[
- 'آثار سوختگی یا تغییر رنگ','ترک در بدنه قطعات','بادکردگی یا نشتی خازن','لحیم سرد یا ترک‌خورده','خوردگی و سولفاته‌شدن','قطعه مفقود یا جابه‌جا شده','آسیب مسیر مسی یا پد'
-].map((x,i)=>`<label><input type="checkbox" class="visualCheck" value="${escapeHTML(x)}" style="width:auto;margin-left:8px">${escapeHTML(x)}</label>`).join('');
+ 'آثار سوختگی یا تغییر رنگ',
+ 'ترک در بدنه قطعات',
+ 'بادکردگی یا نشتی خازن',
+ 'لحیم سرد یا ترک‌خورده',
+ 'خوردگی و سولفاته‌شدن',
+ 'قطعه مفقود یا جابه‌جا شده',
+ 'آسیب مسیر مسی یا پد'
+].map(x=>`
+ <label>
+  <input type="checkbox" class="visualCheck" value="${escapeHTML(x)}"
+   style="width:auto;margin-left:8px">
+  ${escapeHTML(x)}
+ </label>
+`).join('');
+
 async function saveVisualNote(){
  const id=document.getElementById('imageCase').value||activeCaseId;
- const c=selectedCase(id);if(!c){alert('پرونده انتخاب نشده است.');return}
+ const c=selectedCase(id);
+
+ if(!c){
+  alert('پرونده انتخاب نشده است.');
+  return;
+ }
+
  c.visualNotes=c.visualNotes||[];
- const checked=[...document.querySelectorAll('.visualCheck:checked')].map(x=>x.value);
- c.visualNotes.push({checks:checked,note:document.getElementById('visualNote').value,date:Date.now()});
- await putCase(c);await refresh();
+
+ const checked=[...document.querySelectorAll('.visualCheck:checked')]
+  .map(x=>x.value);
+
+ c.visualNotes.push({
+  checks:checked,
+  note:document.getElementById('visualNote').value,
+  date:Date.now()
+ });
+
+ await putCase(c);
+ await refresh();
+
+ document.getElementById('visualNote').value='';
  alert('یادداشت بررسی تصویر ذخیره شد.');
 }
+
+/* ثبت ارتباط قطعات */
 function saveConnection(){
  const id=document.getElementById('schemCase').value;
- const c=selectedCase(id);if(!c){alert('ابتدا پرونده را انتخاب کن.');return}
+ const c=selectedCase(id);
+
+ if(!c){
+  alert('ابتدا پرونده را انتخاب کن.');
+  return;
+ }
+
  const a=document.getElementById('partA').value.trim();
  const b=document.getElementById('partB').value.trim();
  const connection=document.getElementById('connection').value.trim();
- if(!a||!b||!connection){alert('اطلاعات دو قطعه و نوع ارتباط را کامل کن.');return}
+
+ if(!a||!b||!connection){
+  alert('اطلاعات دو قطعه و نوع ارتباط را کامل کن.');
+  return;
+ }
+
  c.connections=c.connections||[];
- c.connections.push({a,b,connection,certainty:document.getElementById('certainty').value,date:Date.now()});
- putCase(c).then(async()=>{await refresh();renderConnections();alert('ارتباط ثبت شد.')});
+
+ c.connections.push({
+  a,b,connection,
+  certainty:document.getElementById('certainty').value,
+  date:Date.now()
+ });
+
+ putCase(c).then(async()=>{
+  await refresh();
+  renderConnections();
+
+  document.getElementById('partA').value='';
+  document.getElementById('partB').value='';
+  document.getElementById('connection').value='';
+
+  alert('ارتباط ثبت شد.');
+ });
 }
+
 function renderConnections(){
  const id=document.getElementById('schemCase').value||activeCaseId;
  const c=selectedCase(id);
- const list=document.getElementById('connectionList'),diagram=document.getElementById('diagram');
- if(!c){list.innerHTML='';diagram.textContent='پرونده‌ای انتخاب نشده است.';return}
+
+ const list=document.getElementById('connectionList');
+ const diagram=document.getElementById('diagram');
+
+ if(!c){
+  list.innerHTML='';
+  diagram.textContent='پرونده‌ای انتخاب نشده است.';
+  return;
+ }
+
  const arr=c.connections||[];
- list.innerHTML='<h3>ارتباط‌های ثبت‌شده</h3>'+arr.map((x,i)=>`<div class="caseItem"><strong>${escapeHTML(x.a)} ← ${escapeHTML(x.b)}</strong><p>${escapeHTML(x.connection)}</p><span class="tag">${escapeHTML(x.certainty)}</span></div>`).join('');
- diagram.innerHTML=arr.length?arr.map(x=>`<div>【${escapeHTML(x.a)}】 ── ${escapeHTML(x.connection)} ── 【${escapeHTML(x.b)}】<br><span class="small">${escapeHTML(x.certainty)}</span></div><hr>`).join(''):'هنوز ارتباطی ثبت نشده است.';
+
+ list.innerHTML='<h3>ارتباط‌های ثبت‌شده</h3>';
+
+ arr.forEach(x=>{
+  const box=document.createElement('div');
+  box.className='caseItem';
+
+  const title=document.createElement('strong');
+  title.textContent=x.a+' ← '+x.b;
+
+  const desc=document.createElement('p');
+  desc.textContent=x.connection;
+
+  const status=document.createElement('span');
+  status.className='tag';
+  status.textContent=x.certainty;
+
+  box.appendChild(title);
+  box.appendChild(desc);
+  box.appendChild(status);
+  list.appendChild(box);
+ });
+
+ if(!arr.length){
+  diagram.textContent='هنوز ارتباطی ثبت نشده است.';
+ }else{
+  diagram.innerHTML=arr.map(x=>`
+   <div>
+    【${escapeHTML(x.a)}】 ──
+    ${escapeHTML(x.connection)} ──
+    【${escapeHTML(x.b)}】
+    <br>
+    <span class="small">${escapeHTML(x.certainty)}</span>
+   </div><hr>
+  `).join('');
+ }
 }
-document.getElementById('schemCase').addEventListener('change',renderConnections);
+
+/* جست‌وجوی اینترنتی */
 function webSearch(){
  const term=document.getElementById('searchTerm').value.trim();
- if(!term){alert('عبارت جست‌وجو را وارد کن.');return}
+
+ if(!term){
+  alert('عبارت جست‌وجو را وارد کن.');
+  return;
+ }
+
  const type=document.getElementById('searchType').value;
+
  const queries={
   general:term,
   datasheet:term+' datasheet pdf',
@@ -519,23 +1373,22 @@ function webSearch(){
   repair:term+' repair troubleshooting repair forum',
   replacement:term+' equivalent replacement alternative'
  };
+
  const url='https://www.google.com/search?q='+encodeURIComponent(queries[type]);
+
  window.open(url,'_blank','noopener');
 }
-document.getElementById('frontFile').addEventListener('change',previewNew);
-document.getElementById('backFile').addEventListener('change',previewNew);
-function previewNew(){
- const root=document.getElementById('newPreviews');root.innerHTML='';
- [['frontFile','روی برد'],['backFile','پشت برد']].forEach(([id,title])=>{
-  const f=fileBlob(document.getElementById(id));if(!f)return;
-  const url=URL.createObjectURL(f);
-  root.innerHTML+=`<div><div class="small">${title}</div><img class="preview" src="${url}"></div>`;
- });
-}
+
+/* شروع برنامه */
 (async()=>{
- try{await openDB();await refresh()}
- catch(e){alert('خطا در راه‌اندازی پایگاه داده: '+e.message)}
+ try{
+  await openDB();
+  await refresh();
+ }catch(e){
+  alert('خطا در راه‌اندازی پایگاه داده: '+e.message);
+ }
 })();
 </script>
+
 </body>
 </html>
