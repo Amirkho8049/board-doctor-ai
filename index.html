@@ -25,7 +25,8 @@ p{font-size:13px;line-height:2;color:#a9bdd5}
 nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
 button{border:0;border-radius:9px;padding:12px 15px;background:#12a9d1;color:#00121c;font-weight:bold;font-family:inherit;cursor:pointer}
 button.secondary{background:#233b56;color:#e8f1ff}
-input,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#081626;color:white;border:1px solid #304963;border-radius:9px;font-family:inherit}
+button:disabled{opacity:.5}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;background:#081626;color:white;border:1px solid #304963;border-radius:9px;font-family:inherit}
 label{font-size:12px;color:#b8cce2}
 .upload{border:1px dashed #3c678a;border-radius:12px;padding:12px;margin:8px 0 15px}
 .upload input{border:0;margin:5px 0}
@@ -34,6 +35,12 @@ label{font-size:12px;color:#b8cce2}
 .case img{width:48%;max-height:150px;object-fit:contain;background:#06101b;border-radius:8px;margin:5px 1%}
 .status{font-size:12px;color:#69e0a4;line-height:2}
 .danger{background:#713b43;color:white;margin-top:8px}
+.viewer{background:#030b14;border:1px solid #304963;border-radius:12px;overflow:hidden;margin-top:12px;touch-action:none}
+#viewerCanvas{display:block;width:100%;height:420px;touch-action:none}
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.controls button{font-size:12px}
+.range-label{display:block;margin-top:12px}
+#cameraFile{display:none}
 footer{text-align:center;color:#71869f;font-size:11px;padding:25px}
 [hidden]{display:none!important}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -44,7 +51,6 @@ footer{text-align:center;color:#71869f;font-size:11px;padding:25px}
 <div class="logo">⚕ Board Doctor AI</div>
 <div class="sub">دستیار هوشمند عیب‌یابی و تعمیر بردهای الکترونیکی</div>
 </header>
-
 <main>
 <div class="welcome">
 <h2>مرکز هوشمند تعمیرات برد</h2>
@@ -55,14 +61,14 @@ footer{text-align:center;color:#71869f;font-size:11px;padding:25px}
 <nav>
 <button onclick="showSection('newcase')">پرونده جدید</button>
 <button class="secondary" onclick="showSection('archive')">آرشیو تعمیرات</button>
-<button class="secondary" onclick="showSection('tools')">ذره‌بین</button>
+<button class="secondary" onclick="openMagnifier()">ذره‌بین</button>
 </nav>
 
 <div class="grid">
 <div class="card" onclick="showSection('newcase')"><div class="icon">🔬</div><strong>ثبت و تحلیل برد</strong><small>ثبت تصاویر و مشخصات برد</small></div>
 <div class="card" onclick="showSection('diagnosis')"><div class="icon">🧠</div><strong>عیب‌یابی مرحله‌ای</strong><small>ثبت تست‌ها و اندازه‌گیری‌ها</small></div>
 <div class="card" onclick="showSection('schematic')"><div class="icon">⚡</div><strong>شماتیک و مسیرها</strong><small>نقشه مدار و اتصالات</small></div>
-<div class="card" onclick="showSection('tools')"><div class="icon">🔎</div><strong>ذره‌بین الکترونیک</strong><small>بزرگ‌نمایی تصاویر</small></div>
+<div class="card" onclick="openMagnifier()"><div class="icon">🔎</div><strong>ذره‌بین الکترونیک</strong><small>بزرگ‌نمایی تصاویر آرشیو</small></div>
 <div class="card" onclick="showSection('archive')"><div class="icon">🗂️</div><strong>حافظه تعمیرات</strong><small>پرونده‌های ذخیره‌شده</small></div>
 <div class="card" onclick="showSection('backup')"><div class="icon">💾</div><strong>پشتیبان‌گیری</strong><small>خروجی و بازیابی اطلاعات</small></div>
 </div>
@@ -75,19 +81,10 @@ footer{text-align:center;color:#71869f;font-size:11px;padding:25px}
 <input id="model" placeholder="مدل یا شماره برد">
 <label>شرح علائم خرابی</label>
 <textarea id="symptoms" rows="3" placeholder="علائم و اتفاقات قبل از خرابی..."></textarea>
-
 <label>تصویر روی برد</label>
-<div class="upload">
-<input type="file" id="front" accept="image/*" capture="environment">
-<img id="frontPreview" class="preview">
-</div>
-
+<div class="upload"><input type="file" id="front" accept="image/*" capture="environment"><img id="frontPreview" class="preview"></div>
 <label>تصویر پشت برد</label>
-<div class="upload">
-<input type="file" id="back" accept="image/*" capture="environment">
-<img id="backPreview" class="preview">
-</div>
-
+<div class="upload"><input type="file" id="back" accept="image/*" capture="environment"><img id="backPreview" class="preview"></div>
 <button id="saveButton" onclick="saveCase()">ذخیره پرونده و تصاویر</button>
 <div id="result" class="status"></div>
 </section>
@@ -100,75 +97,94 @@ footer{text-align:center;color:#71869f;font-size:11px;padding:25px}
 <section id="diagnosis" class="section" hidden>
 <h2>🧠 ثبت نتیجه عیب‌یابی</h2>
 <label>شرح تست انجام‌شده</label>
-<textarea id="test" rows="3" placeholder="مثلاً اندازه‌گیری ولتاژ خروجی..."></textarea>
+<textarea id="test" rows="3"></textarea>
 <label>مقدار اندازه‌گیری‌شده</label>
 <input id="measurement" placeholder="مثلاً 12V">
 <label>توضیحات تکمیلی</label>
-<textarea id="testnote" rows="2" placeholder="نتیجه یا توضیحات..."></textarea>
+<textarea id="testnote" rows="2"></textarea>
 <button onclick="saveTest()">ذخیره نتیجه تست</button>
 <div id="testresult" class="status"></div>
 </section>
 
 <section id="tools" class="section" hidden>
 <h2>🔎 ذره‌بین الکترونیک</h2>
-<p>تصویر برد را انتخاب کن و با بزرگ‌نمایی جزئیات را بررسی کن.</p>
-<input type="file" id="magnifyFile" accept="image/*" capture="environment">
-<label>میزان بزرگ‌نمایی</label>
-<input type="range" min="1" max="6" value="1" id="zoom">
-<div style="overflow:auto;background:#06101b;text-align:center;padding:10px">
-<img id="preview" style="max-width:100%;transform-origin:center;display:none">
+<p>ابتدا پرونده را انتخاب کن، سپس تصویر روی برد یا پشت برد را باز کن.</p>
+<label>انتخاب پرونده</label>
+<select id="magnifierCase" onchange="loadCaseImages()">
+<option value="">انتخاب پرونده...</option>
+</select>
+<label>تصویر موردنظر</label>
+<select id="magnifierImage" onchange="loadSelectedImage()">
+<option value="">ابتدا پرونده را انتخاب کن</option>
+</select>
+<div class="upload">
+<button onclick="document.getElementById('cameraFile').click()">📷 عکس جدید با دوربین</button>
+<input type="file" id="cameraFile" accept="image/*" capture="environment">
+<div id="cameraStatus" class="status"></div>
 </div>
+<div class="viewer">
+<canvas id="viewerCanvas"></canvas>
+</div>
+<label class="range-label">بزرگ‌نمایی</label>
+<input type="range" id="zoomRange" min="1" max="10" step=".1" value="1">
+<label class="range-label">روشنایی</label>
+<input type="range" id="brightnessRange" min="50" max="180" value="100">
+<label class="range-label">کنتراست</label>
+<input type="range" id="contrastRange" min="50" max="200" value="100">
+<div class="controls">
+<button class="secondary" onclick="rotateImage()">چرخش ۹۰ درجه</button>
+<button class="secondary" onclick="resetView()">بازنشانی تصویر</button>
+<button onclick="saveCameraPhoto()">ذخیره عکس جدید در پرونده</button>
+</div>
+<p class="status">برای حرکت روی تصویر، انگشت را روی تصویر بکش. برای بزرگ‌نمایی از نوار تنظیم استفاده کن.</p>
 </section>
 
 <section id="schematic" class="section" hidden>
 <h2>⚡ شماتیک و نقشه مسیرها</h2>
-<p>در مراحل بعد، ابزار استخراج شماتیک مهندسی و نقشه مسیرهای تصویری اضافه می‌شود. اتصال‌های پنهان و لایه‌های داخلی برد باید با تست پیوستگی و شواهد دیگر تأیید شوند.</p>
+<p>استخراج اتصالات قطعی از عکس به‌تنهایی همیشه ممکن نیست و نیاز به تست پیوستگی و تأیید دارد.</p>
 </section>
 
 <section id="backup" class="section" hidden>
-<h2>💾 پشتیبان‌گیری اطلاعات</h2>
-<p>برای جلوگیری از ازدست‌رفتن اطلاعات، در مرحله بعد خروجی کامل پرونده‌ها و تصاویر را اضافه می‌کنیم.</p>
-<p>اطلاعات فعلی در حافظه مرورگر همین گوشی نگهداری می‌شوند. پاک کردن داده‌های مرورگر می‌تواند آن‌ها را حذف کند.</p>
+<h2>💾 پشتیبان‌گیری</h2>
+<p>اطلاعات در حافظه محلی همین مرورگر نگهداری می‌شوند. در مرحله بعد خروجی کامل پرونده‌ها و تصاویر را اضافه می‌کنیم.</p>
 </section>
 </main>
-
-<footer>Board Doctor AI · نسخه دوم</footer>
+<footer>Board Doctor AI · نسخه سوم</footer>
 
 <script>
 const DB_NAME='BoardDoctorDB';
 const DB_VERSION=1;
-let db;
-let activeCase=null;
+let db,activeCase=null;
+let currentImage=null,currentObjectUrl=null;
+let imageScale=1,offsetX=0,offsetY=0,rotation=0;
+let brightness=100,contrast=100;
+let drag=false,lastX=0,lastY=0;
+let cameraBlob=null;
 
 function openDB(){
 return new Promise((resolve,reject)=>{
-const request=indexedDB.open(DB_NAME,DB_VERSION);
-request.onupgradeneeded=()=>{
-const database=request.result;
-if(!database.objectStoreNames.contains('cases')){
-database.createObjectStore('cases',{keyPath:'id'});
-}
+const req=indexedDB.open(DB_NAME,DB_VERSION);
+req.onupgradeneeded=()=>{
+if(!req.result.objectStoreNames.contains('cases'))
+req.result.createObjectStore('cases',{keyPath:'id'});
 };
-request.onsuccess=()=>{db=request.result;resolve(db)};
-request.onerror=()=>reject(request.error);
+req.onsuccess=()=>{db=req.result;resolve(db)};
+req.onerror=()=>reject(req.error);
 });
 }
-
-function transaction(mode,action){
+function storeAction(mode,action){
 return new Promise((resolve,reject)=>{
 const tx=db.transaction('cases',mode);
-const store=tx.objectStore('cases');
-let request=action(store);
-request.onsuccess=()=>resolve(request.result);
-request.onerror=()=>reject(request.error);
+const req=action(tx.objectStore('cases'));
+req.onsuccess=()=>resolve(req.result);
+req.onerror=()=>reject(req.error);
 tx.onabort=()=>reject(tx.error);
 });
 }
-
-function getAllCases(){return transaction('readonly',s=>s.getAll())}
-function putCase(item){return transaction('readwrite',s=>s.put(item))}
-function getCase(id){return transaction('readonly',s=>s.get(id))}
-function deleteCase(id){return transaction('readwrite',s=>s.delete(id))}
+const getAllCases=()=>storeAction('readonly',s=>s.getAll());
+const putCase=x=>storeAction('readwrite',s=>s.put(x));
+const getCase=id=>storeAction('readonly',s=>s.get(id));
+const deleteCase=id=>storeAction('readwrite',s=>s.delete(id));
 
 function showSection(id){
 document.querySelectorAll('main section').forEach(s=>s.hidden=true);
@@ -176,13 +192,15 @@ document.getElementById(id).hidden=false;
 document.getElementById(id).scrollIntoView({behavior:'smooth'});
 if(id==='archive')renderCases();
 }
+function openMagnifier(){
+showSection('tools');
+loadCaseOptions();
+}
 
 function previewFile(input,img){
 input.addEventListener('change',()=>{
-const file=input.files[0];
-if(!file)return;
-img.src=URL.createObjectURL(file);
-img.style.display='block';
+const f=input.files[0];if(!f)return;
+img.src=URL.createObjectURL(f);img.style.display='block';
 });
 }
 previewFile(document.getElementById('front'),document.getElementById('frontPreview'));
@@ -194,24 +212,12 @@ const model=document.getElementById('model').value.trim();
 const symptoms=document.getElementById('symptoms').value.trim();
 const front=document.getElementById('front').files[0]||null;
 const back=document.getElementById('back').files[0]||null;
-
-if(!device||!symptoms){
-alert('نام دستگاه و شرح خرابی را وارد کن.');
-return;
-}
-const button=document.getElementById('saveButton');
-button.disabled=true;
-button.innerText='در حال ذخیره...';
-
+if(!device||!symptoms){alert('نام دستگاه و شرح خرابی را وارد کن.');return}
+const btn=document.getElementById('saveButton');
+btn.disabled=true;btn.innerText='در حال ذخیره...';
 try{
-const item={
-id:Date.now(),
-device,model,symptoms,
-date:new Date().toLocaleString('fa-IR'),
-front,back,tests:[]
-};
-await putCase(item);
-document.getElementById('result').innerText='پرونده و تصاویر با موفقیت در حافظه گوشی ذخیره شدند.';
+await putCase({id:Date.now(),device,model,symptoms,date:new Date().toLocaleString('fa-IR'),front,back,extraPhotos:[],tests:[]});
+document.getElementById('result').innerText='پرونده و تصاویر ذخیره شدند.';
 document.getElementById('device').value='';
 document.getElementById('model').value='';
 document.getElementById('symptoms').value='';
@@ -219,12 +225,8 @@ document.getElementById('front').value='';
 document.getElementById('back').value='';
 document.getElementById('frontPreview').style.display='none';
 document.getElementById('backPreview').style.display='none';
-}catch(e){
-alert('ذخیره انجام نشد: '+e.message);
-}finally{
-button.disabled=false;
-button.innerText='ذخیره پرونده و تصاویر';
-}
+}catch(e){alert('خطا در ذخیره: '+e.message)}
+finally{btn.disabled=false;btn.innerText='ذخیره پرونده و تصاویر'}
 }
 
 async function renderCases(){
@@ -232,98 +234,170 @@ const root=document.getElementById('cases');
 root.innerHTML='در حال بارگذاری...';
 try{
 const items=await getAllCases();
-if(!items.length){
-root.innerHTML='هنوز پرونده‌ای ثبت نشده است.';
-return;
-}
 root.innerHTML='';
+if(!items.length){root.innerText='هنوز پرونده‌ای ثبت نشده است.';return}
 items.sort((a,b)=>b.id-a.id);
 items.forEach(item=>{
-const card=document.createElement('div');
-card.className='case';
-const title=document.createElement('strong');
-title.textContent=item.device;
-card.appendChild(title);
-const info=document.createElement('p');
-info.textContent=(item.model||'بدون مدل')+' · '+item.date;
-card.appendChild(info);
-const desc=document.createElement('p');
-desc.textContent=item.symptoms;
-card.appendChild(desc);
-
-[item.front,item.back].forEach((file,index)=>{
+const card=document.createElement('div');card.className='case';
+const title=document.createElement('strong');title.textContent=item.device;card.appendChild(title);
+const info=document.createElement('p');info.textContent=(item.model||'بدون مدل')+' · '+item.date;card.appendChild(info);
+const desc=document.createElement('p');desc.textContent=item.symptoms;card.appendChild(desc);
+[item.front,item.back,...(item.extraPhotos||[])].forEach((file)=>{
 if(!file)return;
-const img=document.createElement('img');
-img.src=URL.createObjectURL(file);
-img.alt=index===0?'روی برد':'پشت برد';
-card.appendChild(img);
+const img=document.createElement('img');img.src=URL.createObjectURL(file);card.appendChild(img);
 });
-
-const tests=document.createElement('div');
-tests.className='status';
-tests.textContent='تعداد تست‌های ثبت‌شده: '+(item.tests||[]).length;
-card.appendChild(tests);
-
-const testBtn=document.createElement('button');
-testBtn.className='secondary';
-testBtn.textContent='انتخاب برای ثبت تست';
-testBtn.onclick=()=>{
-activeCase=item.id;
-showSection('diagnosis');
-};
-card.appendChild(testBtn);
-
-const del=document.createElement('button');
-del.className='danger';
-del.textContent='حذف پرونده';
-del.onclick=async()=>{
-if(!confirm('این پرونده و تصاویر آن حذف شوند؟'))return;
-await deleteCase(item.id);
-renderCases();
-};
-card.appendChild(del);
+const tests=document.createElement('div');tests.className='status';tests.textContent='تعداد تست‌ها: '+(item.tests||[]).length;card.appendChild(tests);
+const select=document.createElement('button');select.textContent='باز کردن در ذره‌بین';select.onclick=()=>{showSection('tools');loadCaseOptions(item.id)};card.appendChild(select);
+const del=document.createElement('button');del.className='danger';del.textContent='حذف پرونده';del.onclick=async()=>{if(confirm('پرونده حذف شود؟')){await deleteCase(item.id);renderCases()}};card.appendChild(del);
 root.appendChild(card);
 });
-}catch(e){root.textContent='خطا در خواندن آرشیو: '+e.message}
+}catch(e){root.innerText='خطا: '+e.message}
 }
 
 async function saveTest(){
-if(!activeCase){
-alert('ابتدا از آرشیو یک پرونده را انتخاب کن.');
-showSection('archive');
-return;
-}
+if(!activeCase){alert('ابتدا از آرشیو پرونده‌ای انتخاب کن.');showSection('archive');return}
 const test=document.getElementById('test').value.trim();
-const value=document.getElementById('measurement').value.trim();
-const note=document.getElementById('testnote').value.trim();
 if(!test){alert('شرح تست را وارد کن.');return}
 const item=await getCase(activeCase);
-if(!item){alert('پرونده پیدا نشد.');return}
 item.tests=item.tests||[];
-item.tests.push({test,value,note,date:new Date().toLocaleString('fa-IR')});
+item.tests.push({test,value:document.getElementById('measurement').value,note:document.getElementById('testnote').value,date:new Date().toLocaleString('fa-IR')});
 await putCase(item);
 document.getElementById('test').value='';
 document.getElementById('measurement').value='';
 document.getElementById('testnote').value='';
-document.getElementById('testresult').innerText='نتیجه تست در پرونده انتخاب‌شده ذخیره شد.';
+document.getElementById('testresult').innerText='تست ذخیره شد.';
 }
 
-document.getElementById('magnifyFile').addEventListener('change',e=>{
+async function loadCaseOptions(selectedId){
+const select=document.getElementById('magnifierCase');
+const items=await getAllCases();
+select.innerHTML='<option value="">انتخاب پرونده...</option>';
+items.sort((a,b)=>b.id-a.id);
+items.forEach(x=>{
+const o=document.createElement('option');
+o.value=x.id;o.textContent=x.device+' - '+x.date;
+select.appendChild(o);
+});
+if(selectedId){select.value=String(selectedId);await loadCaseImages()}
+}
+
+async function loadCaseImages(){
+const id=Number(document.getElementById('magnifierCase').value);
+const select=document.getElementById('magnifierImage');
+select.innerHTML='';
+if(!id){select.innerHTML='<option value="">ابتدا پرونده را انتخاب کن</option>';return}
+const item=await getCase(id);
+activeCase=id;
+const images=[];
+if(item.front)images.push({label:'روی برد',file:item.front});
+if(item.back)images.push({label:'پشت برد',file:item.back});
+(item.extraPhotos||[]).forEach((f,i)=>images.push({label:'عکس جدید '+(i+1),file:f,index:i}));
+if(!images.length){select.innerHTML='<option value="">تصویری موجود نیست</option>';return}
+images.forEach((x,i)=>{
+const o=document.createElement('option');o.value=i;o.textContent=x.label;select.appendChild(o);
+});
+await loadSelectedImage();
+}
+
+async function loadSelectedImage(){
+const id=Number(document.getElementById('magnifierCase').value);
+if(!id)return;
+const item=await getCase(id);
+const index=Number(document.getElementById('magnifierImage').value);
+const images=[];
+if(item.front)images.push(item.front);
+if(item.back)images.push(item.back);
+(item.extraPhotos||[]).forEach(f=>images.push(f));
+if(!images[index])return;
+cameraBlob=null;
+loadImageBlob(images[index]);
+}
+
+function loadImageBlob(blob){
+if(currentObjectUrl)URL.revokeObjectURL(currentObjectUrl);
+currentObjectUrl=URL.createObjectURL(blob);
+const img=new Image();
+img.onload=()=>{
+currentImage=img;
+resetView();
+};
+img.onerror=()=>alert('تصویر باز نشد.');
+img.src=currentObjectUrl;
+}
+
+function drawImage(){
+const canvas=document.getElementById('viewerCanvas');
+const ctx=canvas.getContext('2d');
+const rect=canvas.getBoundingClientRect();
+const dpr=window.devicePixelRatio||1;
+canvas.width=rect.width*dpr;
+canvas.height=rect.height*dpr;
+ctx.setTransform(dpr,0,0,dpr,0,0);
+ctx.fillStyle='#030b14';
+ctx.fillRect(0,0,rect.width,rect.height);
+if(!currentImage)return;
+ctx.save();
+ctx.filter=`brightness(${brightness}%) contrast(${contrast}%)`;
+ctx.translate(rect.width/2+offsetX,rect.height/2+offsetY);
+ctx.scale(imageScale,imageScale);
+ctx.rotate(rotation*Math.PI/180);
+let w=currentImage.width,h=currentImage.height;
+if(rotation%180!==0)[w,h]=[h,w];
+const fit=Math.min(rect.width/w,rect.height/h);
+ctx.drawImage(currentImage,-currentImage.width*fit/2,-currentImage.height*fit/2,currentImage.width*fit,currentImage.height*fit);
+ctx.restore();
+}
+
+function resetView(){
+imageScale=1;offsetX=0;offsetY=0;rotation=0;
+brightness=100;contrast=100;
+document.getElementById('zoomRange').value=1;
+document.getElementById('brightnessRange').value=100;
+document.getElementById('contrastRange').value=100;
+drawImage();
+}
+function rotateImage(){rotation=(rotation+90)%360;drawImage()}
+document.getElementById('zoomRange').oninput=e=>{imageScale=Number(e.target.value);drawImage()};
+document.getElementById('brightnessRange').oninput=e=>{brightness=Number(e.target.value);drawImage()};
+document.getElementById('contrastRange').oninput=e=>{contrast=Number(e.target.value);drawImage()};
+
+const canvas=document.getElementById('viewerCanvas');
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{
+if(!drag)return;
+offsetX+=e.clientX-lastX;offsetY+=e.clientY-lastY;
+lastX=e.clientX;lastY=e.clientY;drawImage();
+});
+canvas.addEventListener('pointerup',()=>drag=false);
+canvas.addEventListener('pointercancel',()=>drag=false);
+
+document.getElementById('cameraFile').addEventListener('change',e=>{
 const file=e.target.files[0];
 if(!file)return;
-const img=document.getElementById('preview');
-img.src=URL.createObjectURL(file);
-img.style.display='block';
-});
-document.getElementById('zoom').addEventListener('input',e=>{
-document.getElementById('preview').style.transform='scale('+e.target.value+')';
+cameraBlob=file;
+loadImageBlob(file);
+document.getElementById('cameraStatus').innerText='عکس جدید آماده بررسی است. برای ذخیره در پرونده، دکمه پایین را بزن.';
 });
 
-openDB().then(()=>{
-console.log('Board Doctor database ready');
-}).catch(e=>{
-alert('خطا در راه‌اندازی حافظه محلی: '+e.message);
-});
+async function saveCameraPhoto(){
+if(!cameraBlob){alert('ابتدا با دوربین عکس بگیر.');return}
+const id=Number(document.getElementById('magnifierCase').value);
+if(!id){alert('ابتدا پرونده تعمیر را انتخاب کن.');return}
+const item=await getCase(id);
+item.extraPhotos=item.extraPhotos||[];
+item.extraPhotos.push(cameraBlob);
+await putCase(item);
+cameraBlob=null;
+document.getElementById('cameraFile').value='';
+document.getElementById('cameraStatus').innerText='عکس جدید در پرونده ذخیره شد.';
+await loadCaseImages();
+document.getElementById('magnifierImage').value=String((item.front?1:0)+(item.back?1:0)+item.extraPhotos.length-1);
+await loadSelectedImage();
+}
+
+window.addEventListener('resize',drawImage);
+
+openDB().then(()=>console.log('Database ready')).catch(e=>alert('خطای حافظه محلی: '+e.message));
 </script>
 </body>
 </html>
