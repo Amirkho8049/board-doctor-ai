@@ -1,0 +1,12 @@
+{
+  "name": "Board Doctor AI",
+  "short_name": "BoardDoctor",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "description": "دستیار تخصصی عیب‌یابی و مستندسازی بردهای الکترونیکی"
+}
